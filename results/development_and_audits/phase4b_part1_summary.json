@@ -1,0 +1,286 @@
+{
+  "stage": "phase4b_part1",
+  "checkpoint_path": "<REPO_ROOT>/icmil_surv\\workdir\\phase3_checkpoints\\checkpoint_step_0002000.pt",
+  "step": 2000,
+  "method": "uni_slide_pca25_ens50x20",
+  "context_sizes": [
+    50,
+    100,
+    200
+  ],
+  "num_draws_per_context_size": 20,
+  "total_draws": 60,
+  "max_dev_bag_mean_diff_vs_pooled_parquet": 1.6137894398582375e-07,
+  "prep_meta": {
+    "cache_built_now": true,
+    "prep_pass_seconds": 143.855,
+    "max_abs_diff_vs_fit_transform_slide_pca": 3.375077994860476e-14,
+    "max_abs_diff_mean_projected_patches_vs_slide_pca_d0": 1.867673968813932e-07,
+    "raw_d0_path": "<REPO_ROOT>/results\\cache_phase4b_slide_pca25_ens50\\raw_noscale_check_cs50_d00_ens50.npy"
+  },
+  "invariance_check_draw0": {
+    "max_abs_risk_diff_zscored_vs_raw_slide_pca25": 0.00040018200874325505,
+    "uno_c_diff_zscored_vs_raw_slide_pca25": 9.28055670701422e-05
+  },
+  "overall_mean_uno_c_slide_pca25_ens50x20": 0.5828798219363174,
+  "overall_mean_uno_c_phase4a_patch_pca25_ens50x20": 0.5617392176535885,
+  "best_input_method_so_far": "uni_slide_pca25_ens50x20",
+  "by_context_size": [
+    {
+      "context_size": 50,
+      "n_draws": 20,
+      "step": 2000,
+      "method": "uni_slide_pca25_ens50x20",
+      "icmil_uno_c_mean": 0.5621941867025462,
+      "icmil_uno_c_sd": 0.03845026022924796,
+      "icmil_uno_c_patient_boot_ci95": [
+        0.5369464273365364,
+        0.5855885899243396
+      ],
+      "icmil_ibs_mean": 0.1868287001472755,
+      "icmil_ibs_sd": 0.03526175225995392,
+      "icmil_ibs_patient_boot_ci95": [
+        0.1737804948092181,
+        0.20093139549009104
+      ],
+      "icmil_ctx_lbl_shuf_uno_c_mean": 0.512028633694672,
+      "icmil_ctx_lbl_shuf_uno_c_patient_boot_ci95": [
+        0.4988928124169755,
+        0.5255934949383483
+      ],
+      "icmil_ctx_lbl_shuf_ibs_mean": 0.19217959733437673,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_uno_c_mean": 0.05016555300787416,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_patient_boot_ci95": [
+        0.025270433897479835,
+        0.07208718477055281
+      ],
+      "spearman_orig_vs_ctx_lbl_shuf_mean": -0.019495872183073536,
+      "icmil_qry_shuf_uno_c_mean": 0.5041371778702859,
+      "icmil_qry_shuf_uno_c_patient_boot_ci95": [
+        0.4906509981608883,
+        0.5186458158856944
+      ],
+      "icmil_qry_shuf_ibs_mean": 0.1915239876873085,
+      "icmil_drop_orig_minus_qry_shuf_uno_c_mean": 0.058057008832260185,
+      "icmil_drop_orig_minus_qry_shuf_patient_boot_ci95": [
+        0.030105021914834516,
+        0.08618206342748028
+      ],
+      "ridge_cox_slide_pca25_uno_c_mean": 0.5583236479325963,
+      "ridge_cox_slide_pca25_uno_c_sd": 0.029403532219010504,
+      "ridge_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        0.5364834119979637,
+        0.5802362629078028
+      ],
+      "ridge_cox_slide_pca25_ibs_mean": 0.19056182527756632,
+      "ridge_cox_c16_uno_c_mean": 0.5732655877313017,
+      "ridge_cox_c16_uno_c_sd": 0.033928119830928485,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5481183770659723,
+        0.5974511343431648
+      ],
+      "ridge_cox_c16_ibs_mean": 0.18774141820985266,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_mean": 0.003870538769949858,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        -0.0033769265810923263,
+        0.010806459884174838
+      ],
+      "diff_icmil_minus_cox_slide_pca25_ibs_mean": -0.003733125130290833,
+      "diff_icmil_minus_cox_slide_pca25_ibs_patient_boot_ci95": [
+        -0.005883297088346258,
+        -0.0016191419109281059
+      ],
+      "diff_icmil_minus_cox_c16_uno_c_mean": -0.01107140102875557,
+      "diff_icmil_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.021147613236509263,
+        -0.0009143235190360442
+      ],
+      "diff_icmil_minus_cox_c16_ibs_mean": -0.0009127180625771531,
+      "diff_icmil_minus_cox_c16_ibs_patient_boot_ci95": [
+        -0.003187084255746486,
+        0.0013868780168770462
+      ],
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_mean": -0.014941939798705428,
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.02486964212982737,
+        -0.0055091754227963325
+      ],
+      "phase4a_patch_pca25_ens50x20_uno_c_mean": 0.5587590105157525,
+      "phase4a_patch_pca25_ens50x20_ibs_mean": 0.18745498319290793,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_uno_c_mean": 0.003435176186793573,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_ibs_mean": -0.0006262830456323961,
+      "mean_runtime_sec_per_draw_orig": 1.681795
+    },
+    {
+      "context_size": 100,
+      "n_draws": 20,
+      "step": 2000,
+      "method": "uni_slide_pca25_ens50x20",
+      "icmil_uno_c_mean": 0.5891103773082846,
+      "icmil_uno_c_sd": 0.0327684578662728,
+      "icmil_uno_c_patient_boot_ci95": [
+        0.5582051845435128,
+        0.621665773391368
+      ],
+      "icmil_ibs_mean": 0.18379863008386949,
+      "icmil_ibs_sd": 0.012081155848623648,
+      "icmil_ibs_patient_boot_ci95": [
+        0.1705212179915796,
+        0.19774443248325632
+      ],
+      "icmil_ctx_lbl_shuf_uno_c_mean": 0.5047744568090656,
+      "icmil_ctx_lbl_shuf_uno_c_patient_boot_ci95": [
+        0.487413602110147,
+        0.5213475934212027
+      ],
+      "icmil_ctx_lbl_shuf_ibs_mean": 0.1867915004549906,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_uno_c_mean": 0.08433592049921892,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_patient_boot_ci95": [
+        0.04686640431844419,
+        0.12140608672992424
+      ],
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.1270214281963269,
+      "icmil_qry_shuf_uno_c_mean": 0.5146963953883444,
+      "icmil_qry_shuf_uno_c_patient_boot_ci95": [
+        0.5012383977588841,
+        0.5292134192747073
+      ],
+      "icmil_qry_shuf_ibs_mean": 0.18649862205676965,
+      "icmil_drop_orig_minus_qry_shuf_uno_c_mean": 0.07441398191994006,
+      "icmil_drop_orig_minus_qry_shuf_patient_boot_ci95": [
+        0.03839017437150851,
+        0.11133319524825847
+      ],
+      "ridge_cox_slide_pca25_uno_c_mean": 0.5865410521801624,
+      "ridge_cox_slide_pca25_uno_c_sd": 0.03335664439735495,
+      "ridge_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        0.5567512064322604,
+        0.6201215970254336
+      ],
+      "ridge_cox_slide_pca25_ibs_mean": 0.18313401623909425,
+      "ridge_cox_c16_uno_c_mean": 0.5817137795688484,
+      "ridge_cox_c16_uno_c_sd": 0.041673306913149924,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5509140889033732,
+        0.6138861045347703
+      ],
+      "ridge_cox_c16_ibs_mean": 0.18437272018870765,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_mean": 0.002569325128122202,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        -0.0079233694357558,
+        0.012228768585911482
+      ],
+      "diff_icmil_minus_cox_slide_pca25_ibs_mean": 0.0006646138447752012,
+      "diff_icmil_minus_cox_slide_pca25_ibs_patient_boot_ci95": [
+        -0.0032147000234781353,
+        0.004082150691749376
+      ],
+      "diff_icmil_minus_cox_c16_uno_c_mean": 0.007396597739436262,
+      "diff_icmil_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.0065354622199289775,
+        0.021722634076364895
+      ],
+      "diff_icmil_minus_cox_c16_ibs_mean": -0.0005740901048381569,
+      "diff_icmil_minus_cox_c16_ibs_patient_boot_ci95": [
+        -0.004629670380788338,
+        0.003045282058458423
+      ],
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_mean": 0.00482727261131406,
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.007737753333755625,
+        0.017343304085037065
+      ],
+      "phase4a_patch_pca25_ens50x20_uno_c_mean": 0.555085218325718,
+      "phase4a_patch_pca25_ens50x20_ibs_mean": 0.1844807738418164,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_uno_c_mean": 0.03402515898256648,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_ibs_mean": -0.0006821437579469222,
+      "mean_runtime_sec_per_draw_orig": 1.632495
+    },
+    {
+      "context_size": 200,
+      "n_draws": 20,
+      "step": 2000,
+      "method": "uni_slide_pca25_ens50x20",
+      "icmil_uno_c_mean": 0.5973349017981212,
+      "icmil_uno_c_sd": 0.03273188895836752,
+      "icmil_uno_c_patient_boot_ci95": [
+        0.563150085854623,
+        0.6327330507017381
+      ],
+      "icmil_ibs_mean": 0.1806689093339952,
+      "icmil_ibs_sd": 0.01137528646075352,
+      "icmil_ibs_patient_boot_ci95": [
+        0.16814092007513198,
+        0.19399158793637944
+      ],
+      "icmil_ctx_lbl_shuf_uno_c_mean": 0.5128934095789547,
+      "icmil_ctx_lbl_shuf_uno_c_patient_boot_ci95": [
+        0.4796092484363865,
+        0.545611189285476
+      ],
+      "icmil_ctx_lbl_shuf_ibs_mean": 0.18182978702587707,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_uno_c_mean": 0.08444149221916644,
+      "icmil_drop_orig_minus_ctx_lbl_shuf_patient_boot_ci95": [
+        0.04305362727538679,
+        0.12828894498284282
+      ],
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.3095775906106021,
+      "icmil_qry_shuf_uno_c_mean": 0.4918029652467906,
+      "icmil_qry_shuf_uno_c_patient_boot_ci95": [
+        0.475311013514996,
+        0.5090293505346979
+      ],
+      "icmil_qry_shuf_ibs_mean": 0.18188001311440752,
+      "icmil_drop_orig_minus_qry_shuf_uno_c_mean": 0.10553193655133057,
+      "icmil_drop_orig_minus_qry_shuf_patient_boot_ci95": [
+        0.0666433533813064,
+        0.14269952344183542
+      ],
+      "ridge_cox_slide_pca25_uno_c_mean": 0.5971473926540689,
+      "ridge_cox_slide_pca25_uno_c_sd": 0.029930122466352682,
+      "ridge_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        0.560972450077156,
+        0.6333862247388384
+      ],
+      "ridge_cox_slide_pca25_ibs_mean": 0.1764560700515479,
+      "ridge_cox_c16_uno_c_mean": 0.6031030280665506,
+      "ridge_cox_c16_uno_c_sd": 0.029085440123780358,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5676351125854423,
+        0.6390137929823376
+      ],
+      "ridge_cox_c16_ibs_mean": 0.1767199775556548,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_mean": 0.00018750914405246677,
+      "diff_icmil_minus_cox_slide_pca25_uno_c_patient_boot_ci95": [
+        -0.019301921305225296,
+        0.020090170214645327
+      ],
+      "diff_icmil_minus_cox_slide_pca25_ibs_mean": 0.004212839282447258,
+      "diff_icmil_minus_cox_slide_pca25_ibs_patient_boot_ci95": [
+        -0.0008773262669009141,
+        0.00902301600282207
+      ],
+      "diff_icmil_minus_cox_c16_uno_c_mean": -0.005768126268429335,
+      "diff_icmil_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.027552111298131506,
+        0.017160737130185195
+      ],
+      "diff_icmil_minus_cox_c16_ibs_mean": 0.003948931778340346,
+      "diff_icmil_minus_cox_c16_ibs_patient_boot_ci95": [
+        -0.00040011073357601505,
+        0.007921059073008623
+      ],
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_mean": -0.005955635412481802,
+      "diff_cox_slide_pca25_minus_cox_c16_uno_c_patient_boot_ci95": [
+        -0.018216410539111928,
+        0.0070858853034931005
+      ],
+      "phase4a_patch_pca25_ens50x20_uno_c_mean": 0.5713734241192949,
+      "phase4a_patch_pca25_ens50x20_ibs_mean": 0.18099229216571272,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_uno_c_mean": 0.02596147767882636,
+      "gain_slide_pca25_minus_phase4a_patch_pca25_ibs_mean": -0.00032338283171752665,
+      "mean_runtime_sec_per_draw_orig": 1.67161
+    }
+  ],
+  "total_elapsed_seconds": 531.178
+}

@@ -1,0 +1,15 @@
+# TransMIL-Cox Optional Baseline Notice (GNU GPLv3)
+
+`third_party/transmil_gpl/transmil_cox.py` contains `_PPEG`, square sequence wrap-around padding,
+`_TransLayerSDPA`, and `TransMILCox`, adapted for right-censored Cox survival evaluation from:
+
+- **TransMIL**: Zhuchen Shao, Hao Bian, Yang Chen, Yifeng Wang, Jian Zhang, Xiangyang Ji, and Yongbing Zhang,
+  *"TransMIL: Transformer based Correlated Multiple Instance Learning for Whole Slide Image Classification"*,
+  Advances in Neural Information Processing Systems (NeurIPS), 2021.
+- **Upstream Repository**: `https://github.com/szc19990412/TransMIL`
+- **License**: GNU General Public License v3.0 (`third_party/transmil_gpl/LICENSE`).
+
+`pipeline/mil_cox_models.py` imports `third_party.transmil_gpl` strictly as an optional baseline plugin
+when running the `transmil_cox` comparator. Removing `third_party/transmil_gpl/` leaves `SurvICMIL`,
+the synthetic survival prior, attribution modules, and all other baselines operating solely under
+MIT / Apache-2.0 / BSD-3-Clause terms.

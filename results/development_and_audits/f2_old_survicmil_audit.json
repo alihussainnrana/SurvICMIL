@@ -1,0 +1,100 @@
+{
+  "cohort": {
+    "name": "TCGA-LUAD current213",
+    "total_patients": 213,
+    "development_patients": 164,
+    "development_splits": {
+      "train": 114,
+      "val": 50,
+      "test": 49
+    },
+    "heldout_test_patients": 49,
+    "heldout_test_events": 19
+  },
+  "models_trained_on_real_data": [
+    {
+      "family": "Exploratory pilot50 neural MIL & discrete-PH solver models",
+      "cohort_used": "TCGA-LUAD pilot50 (50 real patients, Hibou-B 768-d patch bags)",
+      "outputs": [
+        "pilot50_real_500",
+        "pilot50_real_fixed_task_overfit",
+        "pilot50_solver_discrete_ph_500",
+        "pilot50_solver_discrete_ph_stable_500",
+        "pilot50_solver_discrete_ph_stable_lr001_500"
+      ],
+      "note_on_leakage": "13 of the 50 pilot50 patients later fell inside the 49-patient current213 test set (13 overlapping IDs). However, the final archived model did not use any pilot50 checkpoint; it used frozen pretrained Hibou-B mean pooling."
+    },
+    {
+      "family": "current213 development neural MIL models (Direct hazard head vs In-context discrete-PH solver)",
+      "cohort_used": "TCGA-LUAD current213 development split only (114 train / 50 val, or 2x5 repeated CV on 164 dev patients; 0 test patients encoded)",
+      "scores": {
+        "fixed_64bin_val_harrell_c_3seeds_direct_mean": 0.539,
+        "fixed_64bin_val_harrell_c_3seeds_solver_mean": 0.495,
+        "nonuniform_16bin_val_harrell_c_3seeds_direct_mean": 0.5589,
+        "nonuniform_16bin_val_harrell_c_3seeds_solver_mean": 0.5078,
+        "nonuniform_16bin_val_nll_3seeds_direct_mean": 1.5041,
+        "nonuniform_16bin_val_nll_3seeds_solver_mean": 1.9469,
+        "solver_500_bestval_8d_linear_probe_val_c": "0.5319 to 0.5660"
+      }
+    },
+    {
+      "family": "current213 development linear/Cox probes (Hibou-B pooled features, clinical covariates, pathologic stage)",
+      "cohort_used": "TCGA-LUAD current213 development split only (164 patients, 5 repeats of 5-fold CV; 0 test patients)",
+      "scores": {
+        "hibou_mean_ridge_cox_oof_c_mean": 0.5299,
+        "hibou_meanstd_ridge_cox_oof_c_mean": 0.5375,
+        "clinical_repeated_cv_oof_c_mean": 0.5494,
+        "stage_only_repeated_cv_oof_c_mean": 0.6165,
+        "frozen_mean_discrete_hazard_nested_cv_fold_c_mean": 0.5661,
+        "frozen_mean_discrete_hazard_nested_cv_delta_nll_mean": -0.0195
+      }
+    },
+    {
+      "family": "Final archived linear survival model (fit_current213_locked_model.py)",
+      "cohort_used": "Fitted on all 164 TCGA-LUAD current213 development patients (61 deaths); frozen Hibou-B mean over 10x32 patch bags + L2-penalized linear discrete-time hazard (16 bins, lambda=0.01 chosen by 4-fold inner CV)",
+      "scores": {
+        "dev_4fold_inner_cv_nll_selected_0_01": 1.135439,
+        "dev_4fold_inner_cv_nll_population_null": 1.144255,
+        "tcga_luad_49_patient_test_harrell_c": 0.6192,
+        "tcga_luad_49_patient_test_harrell_c_95pct_ci": [
+          0.4782,
+          0.7545
+        ],
+        "tcga_luad_49_patient_test_model_nll": 1.209404,
+        "tcga_luad_49_patient_test_baseline_nll": 1.231731,
+        "tcga_luad_49_patient_test_delta_nll": -0.022327,
+        "tcga_luad_49_patient_test_delta_nll_95pct_ci": [
+          -0.099954,
+          0.060811
+        ],
+        "cptac_luad_41_patient_provisional_external_harrell_c": 0.3611,
+        "cptac_luad_41_patient_provisional_external_delta_nll": 0.063767
+      }
+    }
+  ],
+  "heldout_49_patient_test_evaluation": {
+    "was_evaluated": true,
+    "formal_evaluation_count": 1,
+    "enforced_single_run_output_dir_guard": true,
+    "sha256_verified_in_final_archive": true,
+    "test_patients_encoded_in_all_dev_cv_and_probes": 0,
+    "caveat_pilot50_historical_overlap_patients": 13,
+    "pilot50_overlapping_patient_ids": [
+      "TCGA-05-4398",
+      "TCGA-55-1596",
+      "TCGA-55-6971",
+      "TCGA-69-7973",
+      "TCGA-69-7978",
+      "TCGA-73-4668",
+      "TCGA-75-7025",
+      "TCGA-78-7542",
+      "TCGA-86-8672",
+      "TCGA-95-A4VN",
+      "TCGA-97-A4M5",
+      "TCGA-MP-A4TJ",
+      "TCGA-S2-AA1A"
+    ]
+  },
+  "archive_manifest_sha256": "fc3364612b5d36fb0e84043b65d6b0df78758461fc04821e80b3a2833123abc5",
+  "results_report_markdown": "# CURRENT213 completed experiment\n\nModel: frozen Hibou-B mean pooling with regularized linear\ndiscrete-time survival risk.\n\nDevelopment: 164 patients,\n61 observed events.\nSelected regularization: 0.01.\nTEST: 49 patients, 19 observed events.\n\n| TEST metric | Value |\n|---|---:|\n| Model NLL | 1.209404 |\n| Population-baseline NLL | 1.231731 |\n| Model minus baseline NLL | -0.022327 |\n| Conditional 95% NLL-difference interval | [-0.099954, +0.060811] |\n| Harrell C-index | 0.6192 |\n| Conditional 95% C-index interval | [0.4782, 0.7545] |\n| Comparable pairs | 583 |\n| Time horizon, days | 6732.0 |\n\n## Interpretation\n\nThe conditional NLL interval includes zero; superiority over the population baseline is not established.\n\nBootstrap intervals condition on the fitted model and do not include\ntraining, model-selection, or patch-sampling variability.\nThese results do not establish clinical readiness.\n\nTEST was used for evaluation only. Do not tune the model on these\nTEST results. Further confirmatory evaluation requires an independent cohort.\n\n## Provenance\n\nLocked model SHA-256: fc3364612b5d36fb0e84043b65d6b0df78758461fc04821e80b3a2833123abc5\n\nSource files unavailable during archival:\nNone\n\nThe archive contains patient-level predictions and identifiers.\nIt excludes raw patch features and feature-file paths.\n"
+}

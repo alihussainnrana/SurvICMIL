@@ -1,0 +1,13 @@
+cohort,role,slide_id,centre,lesion_class,largest_lesion_mm,n_tiles_kept_edge,k_top5_tiles,auroc_icmil_4x,auroc_abmil,dice_top5,prec_top5_icmil,prec_top5_abmil,chance_tumour_frac_kept,spearman_whole_slide_kept,spearman_note
+camelyon16,gt_2mm_p25,test_082,C0 (Radboudumc),macro,2.44,3735,187,0.8839,0.9389,0.7754,0.7433,0.861,0.0632,0.2933,dominated by ranking of non-tumour tissue
+camelyon16,gt_2mm_p50,test_002,C0 (Radboudumc),macro,2.17,3030,152,0.932,0.8493,0.3158,0.3224,0.2895,0.0208,-0.3153,dominated by ranking of non-tumour tissue
+camelyon16,gt_2mm_p75,test_051,C0 (Radboudumc),macro,3.53,1496,75,0.9509,0.9627,0.8133,1.0,1.0,0.0882,0.4504,dominated by ranking of non-tumour tissue
+camelyon16,le_2mm_p25,test_038,C0 (Radboudumc),micro,0.77,2337,117,0.7737,0.8423,0.1538,0.0598,0.1453,0.0107,-0.3697,dominated by ranking of non-tumour tissue
+camelyon16,le_2mm_p75,test_092,C1 (UMCU),micro,1.17,6141,307,0.8712,0.7734,0.1661,0.0456,0.0423,0.0033,0.0089,dominated by ranking of non-tumour tissue
+camelyon16,normal_first,test_003,C0 (Radboudumc),negative,0.0,2983,149,,,0.0805,,,,-0.3722,dominated by ranking of non-tumour tissue
+camelyon17,centre_0_median,patient_017_node_2,C0 (CWZ),macro,3.16,2632,132,0.6117,0.9386,0.0985,0.1061,1.0,0.0737,0.3259,dominated by ranking of non-tumour tissue
+camelyon17,centre_1_median,patient_024_node_1,C1 (Radboudumc),itc,0.17,1264,63,0.7799,0.8373,0.2857,0.0476,0.0635,0.0047,0.2484,dominated by ranking of non-tumour tissue
+camelyon17,centre_2_median,patient_040_node_2,C2 (UMCU),itc,0.17,7517,376,0.9217,0.9995,0.2979,0.0027,0.0053,0.0003,0.4343,dominated by ranking of non-tumour tissue
+camelyon17,centre_3_median,patient_067_node_4,C3 (Rijnstate),micro,0.61,1638,82,0.6261,0.4576,0.3049,0.0,0.0122,0.0055,0.2419,dominated by ranking of non-tumour tissue
+camelyon17,centre_4_median,patient_089_node_3,C4 (LabPON),micro,0.25,1815,91,0.9304,0.9685,0.4725,0.044,0.0549,0.0039,0.3729,dominated by ranking of non-tumour tissue
+camelyon17,itc_median,patient_024_node_2,C1 (Radboudumc),itc,0.03,5329,266,0.7333,0.9804,0.3008,0.015,0.0226,0.0013,0.2191,dominated by ranking of non-tumour tissue

@@ -1,0 +1,386 @@
+{
+  "paper_citation": "Doerrich et al., Nature Communications 16, 7163 (2025), DOI: 10.1038/s41467-025-62386-6",
+  "literal_167_in_published_paper_html": 0,
+  "literal_167_in_supplementary_moesm1_pdf": 0,
+  "paper_and_official_notebook_death_counts": {
+    "total_patients": 763,
+    "living_censored": 550,
+    "all_cause_deceased_full_followup": 213,
+    "deceased_tumor_specific": 115,
+    "deceased_not_tumor_specific": 89,
+    "deceased_unknown_cause": 9,
+    "paper_ml_survival_prediction_deaths_excl_non_tumor_specific": 124,
+    "paper_ml_survival_prediction_plus_3yr_cutoff_deaths": 96,
+    "notebook_5yr_deaths_giving_77_3pct_survival_rate": 173,
+    "primary_tumor_wsi_subset_701_patients_deaths": 192
+  },
+  "reproduces_167": false,
+  "plain_statement": "Neither the published HANCOCK Nature Communications paper (DOI 10.1038/s41467-025-62386-6) nor its 28-page Supplementary Information nor the official ankilab/HANCOCK_MultimodalDataset repository reports 167 deaths (the number 167 appears 0 times in both the paper and supplement). The official survival_analysis.ipynb notebook reports 763 patients with 550 censored and 213 all-cause deaths (and 173 deaths within 5 years for its 77.3% 5-year survival rate), while the paper's ML survival classifier excludes 89 non-tumor-specific deaths (leaving 124 deaths, or 96 within the 3-year observation cutoff). None of the published endpoints, follow-up cutoffs, modality subsets, or official splits reproduces 167. Per instructions, we do not guess and we keep all-cause death with full follow-up (measured from time zero = surgery/first treatment) as the primary endpoint.",
+  "primary_endpoint_kept": "all-cause death (survival_status == 'deceased') with full follow-up from time zero (surgery/first treatment)",
+  "tested_rules": [
+    {
+      "category": "endpoint_full_followup",
+      "rule": "All-cause death (survival_status == 'deceased'), full follow-up",
+      "n_patients_in_subset": 763,
+      "event_count": 213,
+      "matches_167": false
+    },
+    {
+      "category": "endpoint_cause_specific",
+      "rule": "Tumor-specific death only (survival_status_with_cause == 'deceased tumor specific')",
+      "n_patients_in_subset": 763,
+      "event_count": 115,
+      "matches_167": false
+    },
+    {
+      "category": "paper_ml_survival_filter",
+      "rule": "Paper Methods / survival_status.py rule: exclude 'deceased not tumor specific' (89 cases), count remaining deceased (115 tumor-specific + 9 unknown cause)",
+      "n_patients_in_subset": 674,
+      "event_count": 124,
+      "matches_167": false
+    },
+    {
+      "category": "other_endpoints",
+      "rule": "Locoregional recurrence (recurrence == 'yes')",
+      "n_patients_in_subset": 763,
+      "event_count": 177,
+      "matches_167": false
+    },
+    {
+      "category": "other_endpoints",
+      "rule": "Composite RFS event (recurrence, metastasis, progression, or death from targets.csv)",
+      "n_patients_in_subset": 763,
+      "event_count": 303,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 12 (1 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 52,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 365 (1 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 53,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 365 (1 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 64,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 24 (2 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 101,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 730 (2 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 104,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 730 (2 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 109,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 36 (3 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 137,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 1096 (3 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 139,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 1096 (3 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 142,
+      "matches_167": false
+    },
+    {
+      "category": "paper_ml_survival_filter_plus_cutoff",
+      "rule": "Exclude non-tumor-specific death AND force-label deceased after 3 years (1095 days) to alive",
+      "n_patients_in_subset": 674,
+      "event_count": 96,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 48 (4 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 157,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 1461 (4 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 157,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 1461 (4 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 159,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 60 (5 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 173,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 1826 (5 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 173,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 1826 (5 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 174,
+      "matches_167": false
+    },
+    {
+      "category": "paper_ml_survival_filter_plus_cutoff",
+      "rule": "Exclude non-tumor-specific death AND force-label deceased after 5 years (1825 days) to alive",
+      "n_patients_in_subset": 674,
+      "event_count": 114,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 72 (6 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 182,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 2192 (6 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 182,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 2192 (6 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 183,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 84 (7 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 191,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 2557 (7 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 191,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 2557 (7 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 191,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 96 (8 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 197,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 2922 (8 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 197,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 2922 (8 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 198,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with rounded followup_months < 120 (10 yr, survival_analysis.ipynb formula)",
+      "n_patients_in_subset": 763,
+      "event_count": 206,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_diagnosis",
+      "rule": "All-cause death with days_to_last_information <= 3652 (10 yr from diagnosis)",
+      "n_patients_in_subset": 763,
+      "event_count": 206,
+      "matches_167": false
+    },
+    {
+      "category": "cutoff_from_treatment",
+      "rule": "All-cause death with (days_to_last_information - days_to_first_treatment) <= 3652 (10 yr from surgery)",
+      "n_patients_in_subset": 763,
+      "event_count": 206,
+      "matches_167": false
+    },
+    {
+      "category": "modality_subset",
+      "rule": "Patients with primary-tumour H&E WSI (has_wsi == True)",
+      "n_patients_in_subset": 701,
+      "event_count": 192,
+      "matches_167": false
+    },
+    {
+      "category": "modality_subset",
+      "rule": "Patients with primary-tumour or lymph-node H&E WSI (has_any_he_wsi == True)",
+      "n_patients_in_subset": 747,
+      "event_count": 208,
+      "matches_167": false
+    },
+    {
+      "category": "modality_subset",
+      "rule": "Patients with lymph-node H&E WSI (has_lymph_node_wsi == True)",
+      "n_patients_in_subset": 369,
+      "event_count": 124,
+      "matches_167": false
+    },
+    {
+      "category": "modality_subset",
+      "rule": "Patients in WSI_UNI_encodings.zip (has_uni_wsi_encoding == True)",
+      "n_patients_in_subset": 747,
+      "event_count": 208,
+      "matches_167": false
+    },
+    {
+      "category": "modality_subset",
+      "rule": "Patients with pre-operative blood measurements",
+      "n_patients_in_subset": 693,
+      "event_count": 186,
+      "matches_167": false
+    },
+    {
+      "category": "github_feature_subset",
+      "rule": "Patients in github_features/blood.csv",
+      "n_patients_in_subset": 692,
+      "event_count": 186,
+      "matches_167": false
+    },
+    {
+      "category": "github_feature_subset",
+      "rule": "Patients in github_features/clinical.csv",
+      "n_patients_in_subset": 763,
+      "event_count": 213,
+      "matches_167": false
+    },
+    {
+      "category": "github_feature_subset",
+      "rule": "Patients in github_features/pathological.csv",
+      "n_patients_in_subset": 763,
+      "event_count": 213,
+      "matches_167": false
+    },
+    {
+      "category": "github_feature_subset",
+      "rule": "Patients in github_features/icd_codes.csv",
+      "n_patients_in_subset": 712,
+      "event_count": 196,
+      "matches_167": false
+    },
+    {
+      "category": "github_feature_subset",
+      "rule": "Patients in github_features/tma_cell_density.csv",
+      "n_patients_in_subset": 736,
+      "event_count": 206,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_in.json [test] all-cause deaths",
+      "n_patients_in_subset": 152,
+      "event_count": 40,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_in.json [training] all-cause deaths",
+      "n_patients_in_subset": 611,
+      "event_count": 173,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_Oropharynx.json [test] all-cause deaths",
+      "n_patients_in_subset": 331,
+      "event_count": 86,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_Oropharynx.json [training] all-cause deaths",
+      "n_patients_in_subset": 432,
+      "event_count": 127,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_out.json [test] all-cause deaths",
+      "n_patients_in_subset": 152,
+      "event_count": 40,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_out.json [training] all-cause deaths",
+      "n_patients_in_subset": 611,
+      "event_count": 173,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_treatment_outcome.json [test] all-cause deaths",
+      "n_patients_in_subset": 100,
+      "event_count": 76,
+      "matches_167": false
+    },
+    {
+      "category": "official_split",
+      "rule": "dataset_split_treatment_outcome.json [training] all-cause deaths",
+      "n_patients_in_subset": 663,
+      "event_count": 137,
+      "matches_167": false
+    }
+  ]
+}

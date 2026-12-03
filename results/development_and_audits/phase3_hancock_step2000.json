@@ -1,0 +1,236 @@
+{
+  "step": 2000,
+  "checkpoint_path": "<REPO_ROOT>/icmil_surv\\workdir\\phase3_checkpoints\\checkpoint_step_0002000.pt",
+  "context_sizes": [
+    50,
+    100
+  ],
+  "num_draws_per_context_size": 10,
+  "rows_written_this_step": 180,
+  "master_draw_metrics_total_rows": 2340,
+  "elapsed_seconds": 610.8583440000002,
+  "method_summaries": [
+    {
+      "step": 2000,
+      "method": "uni_pca25_rand20",
+      "context_size": 50,
+      "n_draws": 10,
+      "uno_c_mean": 0.5511863906008807,
+      "uno_c_sd": 0.021779629166045335,
+      "uno_c_patient_boot_ci95": [
+        0.52848861336001,
+        0.5734226511000611
+      ],
+      "ibs_mean": 0.17992392839199622,
+      "ibs_sd": 0.027445994407279583,
+      "uno_c_ctx_lbl_shuf_mean": 0.4966158724979026,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.08123442757832894,
+        -0.027729807308899346
+      ],
+      "uno_c_qry_shuf_mean": 0.500620811178139,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.0364327880854474,
+      "ridge_cox_c16_uno_c_mean": 0.571321876960751,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5467889167359401,
+        0.5965148565205676
+      ],
+      "ridge_cox_c16_ibs_mean": 0.18003254213329078,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.02013548635987029,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.03545671242799811,
+        -0.004959842954785134
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": -0.00010861374129454982,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.0032619823177465726,
+        0.00288898833489156
+      ]
+    },
+    {
+      "step": 2000,
+      "method": "uni_pca25_kmeans20",
+      "context_size": 50,
+      "n_draws": 10,
+      "uno_c_mean": 0.5525438139316958,
+      "uno_c_sd": 0.03361997098720603,
+      "uno_c_patient_boot_ci95": [
+        0.528442593302734,
+        0.5754059197805718
+      ],
+      "ibs_mean": 0.17871959029748946,
+      "ibs_sd": 0.0269390986775716,
+      "uno_c_ctx_lbl_shuf_mean": 0.49714255473947705,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.08483620595272362,
+        -0.025277246408505264
+      ],
+      "uno_c_qry_shuf_mean": 0.5004828757045604,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.008307388654255657,
+      "ridge_cox_c16_uno_c_mean": 0.571321876960751,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5467889167359401,
+        0.5965148565205676
+      ],
+      "ridge_cox_c16_ibs_mean": 0.18003254213329078,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.01877806302905517,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.03515287663061872,
+        -0.00249184002069097
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": -0.0013129518358013347,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.003728739826526371,
+        0.0009867017520551065
+      ]
+    },
+    {
+      "step": 2000,
+      "method": "uni_pca25_ens20x20",
+      "context_size": 50,
+      "n_draws": 10,
+      "uno_c_mean": 0.5604992851288133,
+      "uno_c_sd": 0.02750821993694117,
+      "uno_c_patient_boot_ci95": [
+        0.5376283590412604,
+        0.583610172849224
+      ],
+      "ibs_mean": 0.17729073915410548,
+      "ibs_sd": 0.02668138719316694,
+      "uno_c_ctx_lbl_shuf_mean": 0.4973837950243622,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.09203253526043541,
+        -0.035748652728644484
+      ],
+      "uno_c_qry_shuf_mean": 0.5007343363169938,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.03850113287643434,
+      "ridge_cox_c16_uno_c_mean": 0.571321876960751,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5467889167359401,
+        0.5965148565205676
+      ],
+      "ridge_cox_c16_ibs_mean": 0.18003254213329078,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.010822591831937789,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.023846392898967658,
+        0.0032677699352921443
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": -0.0027418029791852956,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.005144397165736666,
+        -0.00046676227167049726
+      ]
+    },
+    {
+      "step": 2000,
+      "method": "uni_pca25_rand20",
+      "context_size": 100,
+      "n_draws": 10,
+      "uno_c_mean": 0.5303610308944404,
+      "uno_c_sd": 0.05132514048355001,
+      "uno_c_patient_boot_ci95": [
+        0.49980579638247513,
+        0.5622927770169802
+      ],
+      "ibs_mean": 0.19223838283670078,
+      "ibs_sd": 0.012536503048686816,
+      "uno_c_ctx_lbl_shuf_mean": 0.49615334816366163,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.07502328072052421,
+        0.008190057330246848
+      ],
+      "uno_c_qry_shuf_mean": 0.5125420310767564,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.08514604221820199,
+      "ridge_cox_c16_uno_c_mean": 0.5687726499003563,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5353878106090215,
+        0.6001575818385229
+      ],
+      "ridge_cox_c16_ibs_mean": 0.19212986178643415,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.03841161900591584,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.059243325175582714,
+        -0.018335518204383113
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": 0.00010852105026662173,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.0032330420001600757,
+        0.0028338299962318452
+      ]
+    },
+    {
+      "step": 2000,
+      "method": "uni_pca25_kmeans20",
+      "context_size": 100,
+      "n_draws": 10,
+      "uno_c_mean": 0.5158924451451081,
+      "uno_c_sd": 0.05131363989680965,
+      "uno_c_patient_boot_ci95": [
+        0.48197801696372833,
+        0.5500205940799463
+      ],
+      "ibs_mean": 0.1923502798592398,
+      "ibs_sd": 0.012478373576816809,
+      "uno_c_ctx_lbl_shuf_mean": 0.480505214897853,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.08112670258175207,
+        0.009816559835542124
+      ],
+      "uno_c_qry_shuf_mean": 0.5241277226648728,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.17140016504905525,
+      "ridge_cox_c16_uno_c_mean": 0.5687726499003563,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5353878106090215,
+        0.6001575818385229
+      ],
+      "ridge_cox_c16_ibs_mean": 0.19212986178643415,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.05288020475524807,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.07311307301285536,
+        -0.03136250651899476
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": 0.00022041807280565316,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.002960525643250588,
+        0.0032943670196814946
+      ]
+    },
+    {
+      "step": 2000,
+      "method": "uni_pca25_ens20x20",
+      "context_size": 100,
+      "n_draws": 10,
+      "uno_c_mean": 0.5364800578917651,
+      "uno_c_sd": 0.04973497830345345,
+      "uno_c_patient_boot_ci95": [
+        0.5036112627672811,
+        0.57273764158525
+      ],
+      "ibs_mean": 0.19207202706145315,
+      "ibs_sd": 0.01254275062708787,
+      "uno_c_ctx_lbl_shuf_mean": 0.48814706794899665,
+      "uno_c_ctx_lbl_shuf_minus_orig_patient_boot_ci95": [
+        -0.09396798186229965,
+        -0.005505180769174134
+      ],
+      "uno_c_qry_shuf_mean": 0.5199799476031348,
+      "spearman_orig_vs_ctx_lbl_shuf_mean": 0.1815312197148,
+      "ridge_cox_c16_uno_c_mean": 0.5687726499003563,
+      "ridge_cox_c16_uno_c_patient_boot_ci95": [
+        0.5353878106090215,
+        0.6001575818385229
+      ],
+      "ridge_cox_c16_ibs_mean": 0.19212986178643415,
+      "diff_minus_ridge_cox_c16_uno_c_mean": -0.032292592008591234,
+      "diff_minus_ridge_cox_c16_uno_c_patient_boot_ci95": [
+        -0.05038542425277155,
+        -0.015311669034241651
+      ],
+      "diff_minus_ridge_cox_c16_ibs_mean": -5.783472498100129e-05,
+      "diff_minus_ridge_cox_c16_ibs_patient_boot_ci95": [
+        -0.003520486644392203,
+        0.0028074717169100706
+      ]
+    }
+  ]
+}

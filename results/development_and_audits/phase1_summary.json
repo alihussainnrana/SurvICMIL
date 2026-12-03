@@ -1,0 +1,261 @@
+{
+  "wall_time_sec": 3591.75,
+  "device": "cuda (NVIDIA GeForce RTX 3080 Ti)",
+  "checkpoint_path": "<CHECKPOINT_ROOT>\\first\\2nd\\survicmil_v2_pretrain_10k\\checkpoints\\latest.pt",
+  "checkpoint_completed_steps": 4500,
+  "d1_exact_v2_generator_200_tasks": {
+    "n_tasks": 200,
+    "generator_seed": 20260911,
+    "task_index_range": [
+      10000,
+      10199
+    ],
+    "n_patients": 100,
+    "n_context": 50,
+    "n_query": 50,
+    "uno_c_normal_mean": 0.533836,
+    "uno_c_normal_sd": 0.076858,
+    "uno_c_ctx_label_shuffle_mean": 0.533998,
+    "uno_c_ctx_label_shuffle_sd": 0.076947,
+    "uno_c_qry_bag_shuffle_mean": 0.503981,
+    "uno_c_qry_bag_shuffle_sd": 0.065758,
+    "uno_c_oracle_mean": 0.708628,
+    "harrell_c_normal_mean": 0.534859,
+    "harrell_c_ctx_label_shuffle_mean": 0.534941,
+    "harrell_c_qry_bag_shuffle_mean": 0.505017,
+    "spearman_normal_vs_ctx_shuffle_mean": 0.999974,
+    "spearman_normal_vs_ctx_shuffle_median": 1.0,
+    "spearman_normal_vs_ctx_shuffle_min": 0.999424,
+    "pearson_normal_vs_ctx_shuffle_mean": 0.999983,
+    "spearman_normal_vs_qry_shuffle_mean": 0.009124,
+    "spearman_normal_vs_oracle_eta_mean": 0.21845,
+    "patient_emb_offdiag_cos_mean_first30": 0.903102,
+    "query_repr_offdiag_cos_mean_first30": 0.998262
+  },
+  "d2_fixed_context_free_ridge_cox": {
+    "n_train_tasks": 100,
+    "n_train_patients_pooled": 10000,
+    "n_test_tasks": 100,
+    "n_features_full": 160,
+    "n_features_stats16": 16,
+    "selected_alpha_full": 64223.2542,
+    "selected_alpha_stats16": 70.1704,
+    "test100_fixed_ridge_cox_full_uno_c_mean": 0.544962,
+    "test100_fixed_ridge_cox_full_uno_c_sd": 0.089603,
+    "test100_fixed_ridge_cox_stats16_uno_c_mean": 0.518658,
+    "test100_fixed_ridge_cox_stats16_uno_c_sd": 0.084494,
+    "test100_v2_frozen_uno_c_mean": 0.532172,
+    "test100_oracle_uno_c_mean": 0.709843,
+    "test100_diff_cox_full_minus_v2_uno_c_mean": 0.01279,
+    "test100_spearman_cox_full_vs_true_eta_mean": 0.235492,
+    "test100_spearman_cox_stats16_vs_true_eta_mean": 0.151164,
+    "all200_spearman_fixed_conceptual_vs_true_eta_mean": 0.525778,
+    "by_wsi_risk_family": {
+      "combined": {
+        "n_tasks_in_200": 47,
+        "n_tasks_in_test100": 19,
+        "spearman_fixed_conceptual_vs_true_eta_mean": 0.8513,
+        "fixed_ridge_cox_full_uno_c_mean": 0.5392,
+        "fixed_ridge_cox_stats16_uno_c_mean": 0.5271,
+        "v2_frozen_uno_c_mean": 0.5453,
+        "oracle_uno_c_mean": 0.7474
+      },
+      "diffuse_burden": {
+        "n_tasks_in_200": 48,
+        "n_tasks_in_test100": 28,
+        "spearman_fixed_conceptual_vs_true_eta_mean": 0.3784,
+        "fixed_ridge_cox_full_uno_c_mean": 0.5889,
+        "fixed_ridge_cox_stats16_uno_c_mean": 0.5398,
+        "v2_frozen_uno_c_mean": 0.5793,
+        "oracle_uno_c_mean": 0.6821
+      },
+      "generic_mil": {
+        "n_tasks_in_200": 32,
+        "n_tasks_in_test100": 21,
+        "spearman_fixed_conceptual_vs_true_eta_mean": 0.0148,
+        "fixed_ridge_cox_full_uno_c_mean": 0.4908,
+        "fixed_ridge_cox_stats16_uno_c_mean": 0.4683,
+        "v2_frozen_uno_c_mean": 0.4926,
+        "oracle_uno_c_mean": 0.6858
+      },
+      "heterogeneity": {
+        "n_tasks_in_200": 32,
+        "n_tasks_in_test100": 14,
+        "spearman_fixed_conceptual_vs_true_eta_mean": 0.3445,
+        "fixed_ridge_cox_full_uno_c_mean": 0.587,
+        "fixed_ridge_cox_stats16_uno_c_mean": 0.5419,
+        "v2_frozen_uno_c_mean": 0.5175,
+        "oracle_uno_c_mean": 0.7113
+      },
+      "rare_aggressive": {
+        "n_tasks_in_200": 41,
+        "n_tasks_in_test100": 18,
+        "spearman_fixed_conceptual_vs_true_eta_mean": 0.8654,
+        "fixed_ridge_cox_full_uno_c_mean": 0.5131,
+        "fixed_ridge_cox_stats16_uno_c_mean": 0.5175,
+        "v2_frozen_uno_c_mean": 0.5027,
+        "oracle_uno_c_mean": 0.7401
+      }
+    }
+  },
+  "d3_training_history": {
+    "history_csv_path": "<CHECKPOINT_ROOT>\\first\\2nd\\survicmil_v2_pretrain_10k\\training_history.csv",
+    "train_script_path": "<CHECKPOINT_ROOT>\\first\\2nd\\icmil\\train_survicmil_v2.py",
+    "logged_columns": [
+      "step",
+      "task_index",
+      "output_dim",
+      "max_sampled_patches",
+      "wsi_risk_family",
+      "loss",
+      "gradient_norm_pre_clip",
+      "params_with_grad",
+      "nonzero_gradients",
+      "time_scale",
+      "query_bin_min",
+      "query_bin_max",
+      "learning_rate",
+      "step_seconds"
+    ],
+    "total_logged_steps": 4939,
+    "last_saved_periodic_checkpoint_step": 4500,
+    "validation_loss_logged": false,
+    "validation_split_used_in_train_script": false,
+    "context_label_shuffle_run_during_training": false,
+    "learning_rate_schedule": "constant 1e-4 (no warmup, no cosine decay)",
+    "total_training_wall_hours": 5.925,
+    "binned_loss_curve": [
+      {
+        "step_range": "1-100",
+        "n_steps": 100,
+        "loss_mean": 9.172614,
+        "loss_median": 7.536171,
+        "loss_sd": 5.193675,
+        "grad_norm_mean": 12.1818,
+        "grad_norm_median": 9.3265
+      },
+      {
+        "step_range": "101-500",
+        "n_steps": 400,
+        "loss_mean": 3.139176,
+        "loss_median": 3.074921,
+        "loss_sd": 0.972033,
+        "grad_norm_mean": 2.2211,
+        "grad_norm_median": 1.7448
+      },
+      {
+        "step_range": "501-1000",
+        "n_steps": 500,
+        "loss_mean": 2.794173,
+        "loss_median": 2.813996,
+        "loss_sd": 0.671823,
+        "grad_norm_mean": 1.6428,
+        "grad_norm_median": 1.5707
+      },
+      {
+        "step_range": "1001-1500",
+        "n_steps": 500,
+        "loss_mean": 2.769169,
+        "loss_median": 2.789913,
+        "loss_sd": 0.658406,
+        "grad_norm_mean": 1.6581,
+        "grad_norm_median": 1.5438
+      },
+      {
+        "step_range": "1501-2000",
+        "n_steps": 500,
+        "loss_mean": 2.758437,
+        "loss_median": 2.813243,
+        "loss_sd": 0.664831,
+        "grad_norm_mean": 1.6693,
+        "grad_norm_median": 1.5591
+      },
+      {
+        "step_range": "2001-2500",
+        "n_steps": 500,
+        "loss_mean": 2.742653,
+        "loss_median": 2.784321,
+        "loss_sd": 0.679335,
+        "grad_norm_mean": 1.6719,
+        "grad_norm_median": 1.5548
+      },
+      {
+        "step_range": "2501-3000",
+        "n_steps": 500,
+        "loss_mean": 2.751971,
+        "loss_median": 2.844237,
+        "loss_sd": 0.665755,
+        "grad_norm_mean": 1.6163,
+        "grad_norm_median": 1.5459
+      },
+      {
+        "step_range": "3001-3500",
+        "n_steps": 500,
+        "loss_mean": 2.745242,
+        "loss_median": 2.76897,
+        "loss_sd": 0.660095,
+        "grad_norm_mean": 1.6307,
+        "grad_norm_median": 1.5209
+      },
+      {
+        "step_range": "3501-4000",
+        "n_steps": 500,
+        "loss_mean": 2.8108,
+        "loss_median": 2.90744,
+        "loss_sd": 0.661171,
+        "grad_norm_mean": 1.6529,
+        "grad_norm_median": 1.5625
+      },
+      {
+        "step_range": "4001-4500",
+        "n_steps": 500,
+        "loss_mean": 2.743608,
+        "loss_median": 2.774074,
+        "loss_sd": 0.640927,
+        "grad_norm_mean": 1.6098,
+        "grad_norm_median": 1.5427
+      },
+      {
+        "step_range": "4501-4939",
+        "n_steps": 439,
+        "loss_mean": 2.767455,
+        "loss_median": 2.781405,
+        "loss_sd": 0.682758,
+        "grad_norm_mean": 1.6082,
+        "grad_norm_median": 1.5491
+      }
+    ],
+    "trend_steps_1_to_500": {
+      "slope_per_1000_steps": -14.481134,
+      "ols_p_value": 0.0,
+      "spearman_rho": -0.680684,
+      "spearman_p_value": 0.0
+    },
+    "trend_steps_1001_to_4500": {
+      "slope_per_1000_steps": 0.000345,
+      "ols_p_value": 0.975142,
+      "spearman_rho": 0.002738,
+      "spearman_p_value": 0.871369
+    },
+    "trend_steps_2001_to_4500": {
+      "slope_per_1000_steps": 0.009447,
+      "ols_p_value": 0.606437,
+      "spearman_rho": 0.011332,
+      "spearman_p_value": 0.571183
+    },
+    "trend_steps_2501_to_4500": {
+      "slope_per_1000_steps": 0.000855,
+      "ols_p_value": 0.973214,
+      "spearman_rho": 0.000198,
+      "spearman_p_value": 0.992935
+    },
+    "trend_steps_4001_to_4939": {
+      "slope_per_1000_steps": 0.044128,
+      "ols_p_value": 0.579242,
+      "spearman_rho": 0.013119,
+      "spearman_p_value": 0.68807
+    },
+    "stopped_falling_by_step_4500": true,
+    "plateau_explanation": "Mean training NLL dropped sharply from 9.1726 (steps 1-100) to 2.7942 (steps 501-1000), then plateaued at ~2.74-2.78 across steps 1001-4939 (steps 1001-2000: 2.7638; 2001-3000: 2.7473; 3001-4000: 2.7780; 4001-4500: 2.7436; 4501-4939: 2.7675). Over steps 2501-4500, the OLS slope is +0.000855 NLL per 1,000 steps (p = 0.974), confirming training loss had completely stopped falling thousands of steps before 4500."
+  }
+}

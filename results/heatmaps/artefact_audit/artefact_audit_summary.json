@@ -1,0 +1,226 @@
+{
+  "status": "POST-HOC",
+  "disclaimer": "Strictly POST-HOC artefact audit reusing locked tissue_frac (>= 0.50) and pen/ink (>= 0.05) code. Zero survival outcomes used. Frozen results and locked TIL files untouched.",
+  "seed": 20261201,
+  "part3_1_tile_level_12slides": {
+    "label": "POST-HOC \u2014 TILE-LEVEL ARTEFACT AUDIT (12 HEATMAP SLIDES)",
+    "abmil_refit_parity": {
+      "pearson_r": 0.9999999999998885,
+      "max_abs_diff": 9.5367431640625e-07
+    },
+    "top8_bot8_exact_match_vs_blinded_key": "10/12",
+    "feature_direction_notes": {
+      "tissue_frac": "area-weighted foreground fraction in [0, 1] from locked CLAM mask",
+      "pen_flag": "binary {0, 1} from locked HSV/RGB pen detector (pen_frac >= 0.05)",
+      "blur_lapvar": "variance of Laplacian on thumbnail crop (higher = sharper / less blurry; lower = blurrier)",
+      "stain_od": "mean Optical Density -log10(RGB/255) on thumbnail crop (higher = darker / heavier stain)"
+    },
+    "survival_icmil_tile_spearman_across_12": {
+      "tissue_frac": {
+        "n_slides": 12,
+        "median": 0.0779,
+        "mean": 0.0465,
+        "q25": -0.0399,
+        "q75": 0.1594,
+        "min": -0.373,
+        "max": 0.4439
+      },
+      "pen_flag": {
+        "n_slides": 4,
+        "median": 0.0284,
+        "mean": 0.0314,
+        "q25": 0.022,
+        "q75": 0.0379,
+        "min": 0.0194,
+        "max": 0.0496
+      },
+      "pen_frac_continuous": {
+        "n_slides": 8,
+        "median": -0.0389,
+        "mean": -0.0289,
+        "q25": -0.0418,
+        "q75": -0.0076,
+        "min": -0.155,
+        "max": 0.0705
+      },
+      "blur_lapvar": {
+        "n_slides": 12,
+        "median": -0.1258,
+        "mean": -0.0687,
+        "q25": -0.281,
+        "q75": 0.0971,
+        "min": -0.4208,
+        "max": 0.4732
+      },
+      "stain_od": {
+        "n_slides": 12,
+        "median": -0.0781,
+        "mean": -0.069,
+        "q25": -0.2126,
+        "q75": 0.0536,
+        "min": -0.6275,
+        "max": 0.5211
+      }
+    },
+    "abmil_tile_spearman_across_12": {
+      "tissue_frac": {
+        "n_slides": 12,
+        "median": 0.1699,
+        "mean": 0.1393,
+        "q25": 0.1079,
+        "q75": 0.2324,
+        "min": -0.2978,
+        "max": 0.4732
+      },
+      "pen_flag": {
+        "n_slides": 4,
+        "median": -0.0304,
+        "mean": -0.0354,
+        "q25": -0.05,
+        "q75": -0.0157,
+        "min": -0.0963,
+        "max": 0.0154
+      },
+      "pen_frac_continuous": {
+        "n_slides": 8,
+        "median": -0.0605,
+        "mean": -0.0552,
+        "q25": -0.0807,
+        "q75": -0.0233,
+        "min": -0.1223,
+        "max": 0.0094
+      },
+      "blur_lapvar": {
+        "n_slides": 12,
+        "median": -0.0143,
+        "mean": -0.0243,
+        "q25": -0.1545,
+        "q75": 0.0706,
+        "min": -0.318,
+        "max": 0.2944
+      },
+      "stain_od": {
+        "n_slides": 12,
+        "median": 0.1174,
+        "mean": 0.0994,
+        "q25": 0.0166,
+        "q75": 0.2479,
+        "min": -0.4049,
+        "max": 0.5993
+      }
+    },
+    "top8_and_bot8_filter_failures": {
+      "total_top8_tiles": 96,
+      "top8_fail_tissue_lt_050": 2,
+      "top8_fail_pen_flag": 0,
+      "top8_fail_either": 2,
+      "total_bot8_tiles": 96,
+      "bot8_fail_tissue_lt_050": 21,
+      "bot8_fail_pen_flag": 2,
+      "bot8_fail_either": 23,
+      "combined_192_fail_either": 25
+    }
+  },
+  "part3_2_slide_level_448slides": {
+    "label": "POST-HOC \u2014 SLIDE-LEVEL ARTEFACT AUDIT (ALL 448 EXTERNAL SLIDES, SAVED PREDICTIONS ONLY)",
+    "n_slides": 448,
+    "prediction_source": "Mean out-of-context frozen SurvivalICMIL risk across all 20 C=200 draws in preds_survival_icmil_step4000.npz (min 3, median 11, max 16 draws/patient; zero re-run)",
+    "spearman_c200_mean_vs_pooled_c50_100_200_mean": 0.903324,
+    "n_slides_with_any_pen_flag": 123,
+    "spearman_vs_icmil_risk_c200_saved": {
+      "n_tiles": {
+        "n_slides": 448,
+        "spearman_rho": 0.028375,
+        "ci95": [
+          -0.064939,
+          0.120274
+        ],
+        "p_two_sided": 0.5491539950781206
+      },
+      "mean_tissue_frac": {
+        "n_slides": 448,
+        "spearman_rho": 0.044211,
+        "ci95": [
+          -0.047223,
+          0.136648
+        ],
+        "p_two_sided": 0.35049870140979256
+      },
+      "mean_stain_od": {
+        "n_slides": 448,
+        "spearman_rho": 0.004384,
+        "ci95": [
+          -0.087636,
+          0.096536
+        ],
+        "p_two_sided": 0.9262732827390686
+      },
+      "mean_rgb_gray": {
+        "n_slides": 448,
+        "spearman_rho": 0.002773,
+        "ci95": [
+          -0.09029,
+          0.095935
+        ],
+        "p_two_sided": 0.9533254035172705
+      },
+      "pen_flag_fraction": {
+        "n_slides": 448,
+        "spearman_rho": -0.068828,
+        "ci95": [
+          -0.160911,
+          0.022696
+        ],
+        "p_two_sided": 0.1458180851079792
+      }
+    },
+    "spearman_vs_icmil_risk_pooled60_saved_check": {
+      "n_tiles": {
+        "n_slides": 448,
+        "spearman_rho": 0.049459,
+        "ci95": [
+          -0.039831,
+          0.137177
+        ],
+        "p_two_sided": 0.296221155601845
+      },
+      "mean_tissue_frac": {
+        "n_slides": 448,
+        "spearman_rho": 0.124151,
+        "ci95": [
+          0.03564,
+          0.210384
+        ],
+        "p_two_sided": 0.008522695717864175
+      },
+      "mean_stain_od": {
+        "n_slides": 448,
+        "spearman_rho": 0.00728,
+        "ci95": [
+          -0.081885,
+          0.096635
+        ],
+        "p_two_sided": 0.877881949569955
+      },
+      "mean_rgb_gray": {
+        "n_slides": 448,
+        "spearman_rho": -0.006414,
+        "ci95": [
+          -0.096746,
+          0.081694
+        ],
+        "p_two_sided": 0.8923052291413891
+      },
+      "pen_flag_fraction": {
+        "n_slides": 448,
+        "spearman_rho": -0.115658,
+        "ci95": [
+          -0.204773,
+          -0.023784
+        ],
+        "p_two_sided": 0.014309101527616629
+      }
+    }
+  },
+  "elapsed_sec": 421.22
+}

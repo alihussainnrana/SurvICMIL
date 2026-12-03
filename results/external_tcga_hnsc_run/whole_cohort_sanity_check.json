@@ -1,0 +1,36 @@
+{
+  "label": "whole_cohort",
+  "n_slides_checked": 448,
+  "total_attempted_slides": 450,
+  "qc_fail_rate": 0.004444,
+  "total_patches": 366226,
+  "tcga_hnsc_tiles_per_slide": {
+    "min": 20,
+    "p5": 173.0,
+    "median": 825.5,
+    "p95": 1498.0,
+    "max": 2274
+  },
+  "hancock_dev_tiles_per_slide": {
+    "min": 86,
+    "median": 2917.0,
+    "max": 8674
+  },
+  "tcga_hnsc_per_feature_mean": {
+    "min": -2.2769,
+    "median": 0.001,
+    "max": 2.6021
+  },
+  "tcga_hnsc_per_feature_std": {
+    "min": 0.0348,
+    "median": 1.0867,
+    "max": 1.7722
+  },
+  "hancock_dev_per_feature_std_median": 1.1031,
+  "pearson_r_global_mean_vs_hancock_dev": 0.615937,
+  "pearson_r_global_std_vs_hancock_dev": 0.919368,
+  "n_nonfinite_bags": 0,
+  "n_zero_var_dims": 0,
+  "serious_mismatch_flags": [],
+  "passed": true
+}

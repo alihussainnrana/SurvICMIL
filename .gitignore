@@ -1,0 +1,32 @@
+# Raw clinical & whole-slide imaging data and extracted feature bags
+data/
+features/
+*.h5
+*.hdf5
+*.svs
+*.tif
+*.tiff
+*.ndpi
+*.dcm
+
+# Downloaded model checkpoints (keep SHA256SUMS.txt and download_checkpoint.py)
+checkpoints/*.pt
+
+# Patient-level arrays (except public 2-slide CAMELYON CC0 display arrays in results/)
+*.npz
+!results/camelyon_localisation/fig5_display_bundle/*_display_arrays.npz
+
+# Local configs, secrets, tokens, and caches
+configs/paths.yaml
+.env
+.env.*
+*token*
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+demo/output/
+figures/output/

@@ -1,0 +1,2248 @@
+{
+  "protocol_version": "EXTERNAL_PROTOCOL.md (TCGA-HNSC)",
+  "dry_run_fake_outcomes": false,
+  "total_runtime_sec": 4278.84,
+  "hash_verification": {
+    "files": {
+      "icmil_surv/workdir/phase4b_checkpoints/checkpoint_step_0004000.pt": {
+        "bytes": 100849067,
+        "sha256": "6b6d526b909360f0ecc46692733e500c4a77d80426d1a2d607890c7a4b6a5e90",
+        "verified": true
+      },
+      "icmil_surv/icmil/survival_model.py": {
+        "bytes": 17644,
+        "sha256": "26539230c2b0790c4476dd8bd8901c7bd7ddb1e9e84d43bf4fb70c24553ad2d5",
+        "verified": true
+      },
+      "icmil_surv/icmil/train_surv.py": {
+        "bytes": 38243,
+        "sha256": "2d02905874918afc23d585b7d31b323c36486c174e722828028bcab4efe32f56",
+        "verified": true
+      },
+      "baselines/metrics.py": {
+        "bytes": 16197,
+        "sha256": "6173f0ab50618a701ae36abd41a1ff663be06ea605df904eddc3d7db02e4c5d9",
+        "verified": true
+      },
+      "baselines/preprocessing.py": {
+        "bytes": 15514,
+        "sha256": "4350d11eba813802f0f5ac0209a2d6582e5487c4ba245227f933b3cafd4a6c15",
+        "verified": true
+      },
+      "baselines/models.py": {
+        "bytes": 13622,
+        "sha256": "d5f7416e7c52eab884d1fd573e077d690f8c20891c62e7b13e9429c0aec76894",
+        "verified": true
+      },
+      "baselines/abmil.py": {
+        "bytes": 13497,
+        "sha256": "e67913b0dae8ae20500256298f03c9db92b6a02e3d312896643c31dd44405157",
+        "verified": true
+      },
+      "baselines/mil_cox_models.py": {
+        "bytes": 29482,
+        "sha256": "74b5698f21a1870f4ae8cd816627ff19b06df2d9298171e678b7bc60600d7948",
+        "verified": true
+      },
+      "diagnostics/run_phase4b_part1_slide_pca.py": {
+        "bytes": 35830,
+        "sha256": "9972f42e2ebab79a5c876c05d20480e61f5df226121c780554eb982ade66e7a6",
+        "verified": true
+      }
+    },
+    "commits": {
+      "icmil_orig": {
+        "commit": "0cc4c6084d27b86c29932d82c93cce6bf414dd91",
+        "verified": true
+      },
+      "nnmil_orig": {
+        "commit": "e92e8a0cf72dc1beb2a5915e27ca128af45fcb40",
+        "verified": true
+      }
+    },
+    "curated_manifest": {
+      "path": "<REPO_ROOT>/external_tcga_hnsc\\tcga_hnsc_curated_manifest.csv",
+      "bytes": 106840,
+      "sha256": "8a4e514ce6114b50d61968b245799d749defb1f1ad7a8d52efdcd796c8950c82",
+      "verified": true
+    },
+    "self_script": {
+      "path": "evaluation/run_external_tcga_hnsc.py",
+      "bytes": 53551,
+      "sha256": "3899d6e53ceeaca58dae47dc0332612d5356a565e6f04f4f6df060e7fa3f8891"
+    }
+  },
+  "cohort_counts": {
+    "n_patients_with_primary_diagnostic_slide": 448,
+    "n_deaths_among_them": 208,
+    "event_rate": 0.464286
+  },
+  "primary_endpoint": {
+    "comparison": "SurvivalICMIL (step 4,000, slide-PCA25 ens50x20) minus ridge_cox_c16, averaged over C in {50, 100, 200}",
+    "uno_c_index": {
+      "mean_diff": 0.002573,
+      "ci95_low": -0.006697,
+      "ci95_high": 0.012597,
+      "decision": "Non-inferior",
+      "rules": "Superior if ci95_low > 0; Non-inferior if ci95_low > -0.03; else Inconclusive"
+    },
+    "ibs": {
+      "mean_diff": -0.000251,
+      "ci95_low": -0.00331,
+      "ci95_high": 0.002771,
+      "decision": "Non-inferior",
+      "rules": "Superior if ci95_high < 0; Non-inferior if ci95_high < +0.01; else Inconclusive"
+    }
+  },
+  "per_model_summary": {
+    "survival_icmil_step4000": {
+      "by_context_size": {
+        "20": {
+          "uno_c_mean": 0.530179,
+          "uno_c_ci95_low": 0.516094,
+          "uno_c_ci95_high": 0.54575,
+          "ibs_mean": 0.231019,
+          "ibs_ci95_low": 0.213742,
+          "ibs_ci95_high": 0.248344,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 1.6743,
+          "stability": {
+            "uno_c_draw_sd": 0.031376,
+            "uno_c_draw_iqr": 0.028921,
+            "ibs_draw_sd": 0.03437,
+            "ibs_draw_iqr": 0.038564,
+            "pairwise_risk_spearman_mean": 0.075846,
+            "pairwise_risk_spearman_sd": 0.257148,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.719238,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.088955,
+              "quintile_ece": 0.08558,
+              "quintile_slope": 1.943649
+            },
+            "1825d": {
+              "n_draws_covering": 11,
+              "n_patients": 448,
+              "pred_surv_overall": 0.509903,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.064281,
+              "quintile_ece": 0.063887,
+              "quintile_slope": 0.929317
+            }
+          }
+        },
+        "30": {
+          "uno_c_mean": 0.535863,
+          "uno_c_ci95_low": 0.514333,
+          "uno_c_ci95_high": 0.557602,
+          "ibs_mean": 0.230616,
+          "ibs_ci95_low": 0.208032,
+          "ibs_ci95_high": 0.255459,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 1.6221,
+          "stability": {
+            "uno_c_draw_sd": 0.020733,
+            "uno_c_draw_iqr": 0.0329,
+            "ibs_draw_sd": 0.04699,
+            "ibs_draw_iqr": 0.02799,
+            "pairwise_risk_spearman_mean": 0.194662,
+            "pairwise_risk_spearman_sd": 0.209411,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.659635,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.029352,
+              "quintile_ece": 0.05788,
+              "quintile_slope": 1.680848
+            },
+            "1825d": {
+              "n_draws_covering": 16,
+              "n_patients": 448,
+              "pred_surv_overall": 0.447039,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.001418,
+              "quintile_ece": 0.062245,
+              "quintile_slope": 0.872077
+            }
+          }
+        },
+        "50": {
+          "uno_c_mean": 0.536242,
+          "uno_c_ci95_low": 0.514503,
+          "uno_c_ci95_high": 0.558433,
+          "ibs_mean": 0.213911,
+          "ibs_ci95_low": 0.188944,
+          "ibs_ci95_high": 0.241463,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 1.3087,
+          "stability": {
+            "uno_c_draw_sd": 0.026432,
+            "uno_c_draw_iqr": 0.028363,
+            "ibs_draw_sd": 0.048945,
+            "ibs_draw_iqr": 0.044028,
+            "pairwise_risk_spearman_mean": 0.184936,
+            "pairwise_risk_spearman_sd": 0.189179,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.662663,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.03238,
+              "quintile_ece": 0.047771,
+              "quintile_slope": 2.273693
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.431068,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.014553,
+              "quintile_ece": 0.077099,
+              "quintile_slope": 1.777508
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.552871,
+          "uno_c_ci95_low": 0.524334,
+          "uno_c_ci95_high": 0.579895,
+          "ibs_mean": 0.227423,
+          "ibs_ci95_low": 0.197104,
+          "ibs_ci95_high": 0.261421,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 1.6238,
+          "stability": {
+            "uno_c_draw_sd": 0.024908,
+            "uno_c_draw_iqr": 0.03467,
+            "ibs_draw_sd": 0.046282,
+            "ibs_draw_iqr": 0.041763,
+            "pairwise_risk_spearman_mean": 0.369306,
+            "pairwise_risk_spearman_sd": 0.173932,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.663279,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.032996,
+              "quintile_ece": 0.06205,
+              "quintile_slope": 3.091871
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.429287,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.016334,
+              "quintile_ece": 0.062127,
+              "quintile_slope": 2.215157
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.56357,
+          "uno_c_ci95_low": 0.531301,
+          "uno_c_ci95_high": 0.597749,
+          "ibs_mean": 0.214002,
+          "ibs_ci95_low": 0.17941,
+          "ibs_ci95_high": 0.252431,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 1.6237,
+          "stability": {
+            "uno_c_draw_sd": 0.01936,
+            "uno_c_draw_iqr": 0.016244,
+            "ibs_draw_sd": 0.022841,
+            "ibs_draw_iqr": 0.022367,
+            "pairwise_risk_spearman_mean": 0.609329,
+            "pairwise_risk_spearman_sd": 0.11783,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.658044,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.02776,
+              "quintile_ece": 0.066546,
+              "quintile_slope": 3.556473
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.42827,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.017351,
+              "quintile_ece": 0.053494,
+              "quintile_slope": 2.952345
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.550895,
+        "uno_c_ci95_low": 0.525704,
+        "uno_c_ci95_high": 0.577137,
+        "ibs_mean": 0.218445,
+        "ibs_ci95_low": 0.188422,
+        "ibs_ci95_high": 0.248871,
+        "train_time_sec_mean": 0.0,
+        "infer_time_sec_mean": 1.5187
+      }
+    },
+    "ridge_cox_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_c_mean": 0.526202,
+          "uno_c_ci95_low": 0.512229,
+          "uno_c_ci95_high": 0.541162,
+          "ibs_mean": 0.226836,
+          "ibs_ci95_low": 0.211692,
+          "ibs_ci95_high": 0.24247,
+          "train_time_sec_mean": 0.0968,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.029036,
+            "uno_c_draw_iqr": 0.034373,
+            "ibs_draw_sd": 0.046963,
+            "ibs_draw_iqr": 0.041342,
+            "pairwise_risk_spearman_mean": 0.070242,
+            "pairwise_risk_spearman_sd": 0.262881,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.619726,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.010558,
+              "quintile_ece": 0.057662,
+              "quintile_slope": 3.303714
+            },
+            "1825d": {
+              "n_draws_covering": 11,
+              "n_patients": 448,
+              "pred_surv_overall": 0.510669,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.065048,
+              "quintile_ece": 0.064858,
+              "quintile_slope": 1.014718
+            }
+          }
+        },
+        "30": {
+          "uno_c_mean": 0.529011,
+          "uno_c_ci95_low": 0.507304,
+          "uno_c_ci95_high": 0.550879,
+          "ibs_mean": 0.228726,
+          "ibs_ci95_low": 0.208824,
+          "ibs_ci95_high": 0.248258,
+          "train_time_sec_mean": 0.1403,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.01921,
+            "uno_c_draw_iqr": 0.019929,
+            "ibs_draw_sd": 0.048468,
+            "ibs_draw_iqr": 0.032018,
+            "pairwise_risk_spearman_mean": 0.181538,
+            "pairwise_risk_spearman_sd": 0.249378,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.616031,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.014253,
+              "quintile_ece": 0.084826,
+              "quintile_slope": 4.385157
+            },
+            "1825d": {
+              "n_draws_covering": 16,
+              "n_patients": 448,
+              "pred_surv_overall": 0.457169,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.011548,
+              "quintile_ece": 0.046692,
+              "quintile_slope": 1.456497
+            }
+          }
+        },
+        "50": {
+          "uno_c_mean": 0.529892,
+          "uno_c_ci95_low": 0.507476,
+          "uno_c_ci95_high": 0.550551,
+          "ibs_mean": 0.212499,
+          "ibs_ci95_low": 0.18899,
+          "ibs_ci95_high": 0.237522,
+          "train_time_sec_mean": 0.1896,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.02592,
+            "uno_c_draw_iqr": 0.031453,
+            "ibs_draw_sd": 0.040646,
+            "ibs_draw_iqr": 0.043752,
+            "pairwise_risk_spearman_mean": 0.186403,
+            "pairwise_risk_spearman_sd": 0.224997,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.635061,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.004778,
+              "quintile_ece": 0.052408,
+              "quintile_slope": 2.342923
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.472603,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.026982,
+              "quintile_ece": 0.052713,
+              "quintile_slope": 1.828764
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.545611,
+          "uno_c_ci95_low": 0.517622,
+          "uno_c_ci95_high": 0.573398,
+          "ibs_mean": 0.228412,
+          "ibs_ci95_low": 0.195731,
+          "ibs_ci95_high": 0.265542,
+          "train_time_sec_mean": 0.3112,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.026732,
+            "uno_c_draw_iqr": 0.03705,
+            "ibs_draw_sd": 0.045572,
+            "ibs_draw_iqr": 0.041235,
+            "pairwise_risk_spearman_mean": 0.346649,
+            "pairwise_risk_spearman_sd": 0.198757,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.630588,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.000305,
+              "quintile_ece": 0.070835,
+              "quintile_slope": 4.436489
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.441186,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.004436,
+              "quintile_ece": 0.024198,
+              "quintile_slope": 1.492596
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.569463,
+          "uno_c_ci95_low": 0.534602,
+          "uno_c_ci95_high": 0.606107,
+          "ibs_mean": 0.215178,
+          "ibs_ci95_low": 0.175379,
+          "ibs_ci95_high": 0.259024,
+          "train_time_sec_mean": 0.5312,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.017843,
+            "uno_c_draw_iqr": 0.026138,
+            "ibs_draw_sd": 0.022847,
+            "ibs_draw_iqr": 0.025049,
+            "pairwise_risk_spearman_mean": 0.653263,
+            "pairwise_risk_spearman_sd": 0.122696,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.624648,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.005635,
+              "quintile_ece": 0.048849,
+              "quintile_slope": 1.718096
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.425509,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.020113,
+              "quintile_ece": 0.090804,
+              "quintile_slope": 1.170349
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.548322,
+        "uno_c_ci95_low": 0.523795,
+        "uno_c_ci95_high": 0.574533,
+        "ibs_mean": 0.218697,
+        "ibs_ci95_low": 0.187095,
+        "ibs_ci95_high": 0.2521,
+        "train_time_sec_mean": 0.344,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "abmil_cox": {
+      "by_context_size": {
+        "20": {
+          "uno_c_mean": 0.524821,
+          "uno_c_ci95_low": 0.510484,
+          "uno_c_ci95_high": 0.539542,
+          "ibs_mean": 0.238656,
+          "ibs_ci95_low": 0.223108,
+          "ibs_ci95_high": 0.256406,
+          "train_time_sec_mean": 1.6894,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.03052,
+            "uno_c_draw_iqr": 0.035869,
+            "ibs_draw_sd": 0.046923,
+            "ibs_draw_iqr": 0.040334,
+            "pairwise_risk_spearman_mean": 0.072036,
+            "pairwise_risk_spearman_sd": 0.323544,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.616023,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.01426,
+              "quintile_ece": 0.068621,
+              "quintile_slope": 1.851061
+            },
+            "1825d": {
+              "n_draws_covering": 11,
+              "n_patients": 448,
+              "pred_surv_overall": 0.500267,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.054646,
+              "quintile_ece": 0.069876,
+              "quintile_slope": 0.682265
+            }
+          }
+        },
+        "30": {
+          "uno_c_mean": 0.530229,
+          "uno_c_ci95_low": 0.506196,
+          "uno_c_ci95_high": 0.554149,
+          "ibs_mean": 0.252276,
+          "ibs_ci95_low": 0.225123,
+          "ibs_ci95_high": 0.280811,
+          "train_time_sec_mean": 1.7985,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.020705,
+            "uno_c_draw_iqr": 0.026542,
+            "ibs_draw_sd": 0.050691,
+            "ibs_draw_iqr": 0.033266,
+            "pairwise_risk_spearman_mean": 0.219275,
+            "pairwise_risk_spearman_sd": 0.279178,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.613659,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.016624,
+              "quintile_ece": 0.021875,
+              "quintile_slope": 1.098435
+            },
+            "1825d": {
+              "n_draws_covering": 16,
+              "n_patients": 448,
+              "pred_surv_overall": 0.42121,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.024412,
+              "quintile_ece": 0.042614,
+              "quintile_slope": 0.711664
+            }
+          }
+        },
+        "50": {
+          "uno_c_mean": 0.528541,
+          "uno_c_ci95_low": 0.508993,
+          "uno_c_ci95_high": 0.548974,
+          "ibs_mean": 0.23234,
+          "ibs_ci95_low": 0.202012,
+          "ibs_ci95_high": 0.264412,
+          "train_time_sec_mean": 2.1469,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.023316,
+            "uno_c_draw_iqr": 0.022575,
+            "ibs_draw_sd": 0.05899,
+            "ibs_draw_iqr": 0.058645,
+            "pairwise_risk_spearman_mean": 0.172682,
+            "pairwise_risk_spearman_sd": 0.264503,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.631523,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.00124,
+              "quintile_ece": 0.049849,
+              "quintile_slope": 1.336635
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.446856,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.001235,
+              "quintile_ece": 0.063651,
+              "quintile_slope": 0.572218
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.545145,
+          "uno_c_ci95_low": 0.515302,
+          "uno_c_ci95_high": 0.575664,
+          "ibs_mean": 0.252151,
+          "ibs_ci95_low": 0.210741,
+          "ibs_ci95_high": 0.300203,
+          "train_time_sec_mean": 3.085,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.021357,
+            "uno_c_draw_iqr": 0.02659,
+            "ibs_draw_sd": 0.064709,
+            "ibs_draw_iqr": 0.046114,
+            "pairwise_risk_spearman_mean": 0.432106,
+            "pairwise_risk_spearman_sd": 0.183212,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.623233,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.007051,
+              "quintile_ece": 0.066826,
+              "quintile_slope": 1.195865
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.420825,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.024797,
+              "quintile_ece": 0.081888,
+              "quintile_slope": 0.405109
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.563346,
+          "uno_c_ci95_low": 0.528777,
+          "uno_c_ci95_high": 0.599959,
+          "ibs_mean": 0.227426,
+          "ibs_ci95_low": 0.181472,
+          "ibs_ci95_high": 0.280792,
+          "train_time_sec_mean": 4.3595,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.022768,
+            "uno_c_draw_iqr": 0.035699,
+            "ibs_draw_sd": 0.032185,
+            "ibs_draw_iqr": 0.034384,
+            "pairwise_risk_spearman_mean": 0.614163,
+            "pairwise_risk_spearman_sd": 0.12509,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.617946,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.012338,
+              "quintile_ece": 0.043984,
+              "quintile_slope": 0.919793
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.407159,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.038462,
+              "quintile_ece": 0.092076,
+              "quintile_slope": 0.545029
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.545677,
+        "uno_c_ci95_low": 0.520252,
+        "uno_c_ci95_high": 0.57367,
+        "ibs_mean": 0.237306,
+        "ibs_ci95_low": 0.199851,
+        "ibs_ci95_high": 0.277699,
+        "train_time_sec_mean": 3.1971,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "clam_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_c_mean": 0.525759,
+          "uno_c_ci95_low": 0.505828,
+          "uno_c_ci95_high": 0.545784,
+          "ibs_mean": 0.232646,
+          "ibs_ci95_low": 0.203144,
+          "ibs_ci95_high": 0.264829,
+          "train_time_sec_mean": 3.4227,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.025635,
+            "uno_c_draw_iqr": 0.03758,
+            "ibs_draw_sd": 0.061045,
+            "ibs_draw_iqr": 0.058201,
+            "pairwise_risk_spearman_mean": 0.164583,
+            "pairwise_risk_spearman_sd": 0.273719,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.633464,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.00318,
+              "quintile_ece": 0.054112,
+              "quintile_slope": 1.317676
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.451682,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.006061,
+              "quintile_ece": 0.065892,
+              "quintile_slope": 0.576533
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.545249,
+          "uno_c_ci95_low": 0.514867,
+          "uno_c_ci95_high": 0.576856,
+          "ibs_mean": 0.252538,
+          "ibs_ci95_low": 0.210892,
+          "ibs_ci95_high": 0.296939,
+          "train_time_sec_mean": 5.2904,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.023669,
+            "uno_c_draw_iqr": 0.03509,
+            "ibs_draw_sd": 0.064013,
+            "ibs_draw_iqr": 0.053674,
+            "pairwise_risk_spearman_mean": 0.437362,
+            "pairwise_risk_spearman_sd": 0.189734,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.625442,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.004841,
+              "quintile_ece": 0.063107,
+              "quintile_slope": 1.111189
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.423327,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.022295,
+              "quintile_ece": 0.081611,
+              "quintile_slope": 0.336269
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.553866,
+          "uno_c_ci95_low": 0.517531,
+          "uno_c_ci95_high": 0.591435,
+          "ibs_mean": 0.229177,
+          "ibs_ci95_low": 0.181032,
+          "ibs_ci95_high": 0.279455,
+          "train_time_sec_mean": 9.0014,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.023312,
+            "uno_c_draw_iqr": 0.034599,
+            "ibs_draw_sd": 0.029032,
+            "ibs_draw_iqr": 0.033673,
+            "pairwise_risk_spearman_mean": 0.613741,
+            "pairwise_risk_spearman_sd": 0.135847,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.62009,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.010194,
+              "quintile_ece": 0.021128,
+              "quintile_slope": 0.955232
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.41264,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.032982,
+              "quintile_ece": 0.067805,
+              "quintile_slope": 0.495236
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.541624,
+        "uno_c_ci95_low": 0.514186,
+        "uno_c_ci95_high": 0.568367,
+        "ibs_mean": 0.23812,
+        "ibs_ci95_low": 0.198253,
+        "ibs_ci95_high": 0.280147,
+        "train_time_sec_mean": 5.9048,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "dsmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_c_mean": 0.528244,
+          "uno_c_ci95_low": 0.50811,
+          "uno_c_ci95_high": 0.549925,
+          "ibs_mean": 0.227093,
+          "ibs_ci95_low": 0.200497,
+          "ibs_ci95_high": 0.256399,
+          "train_time_sec_mean": 3.6475,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.032468,
+            "uno_c_draw_iqr": 0.035657,
+            "ibs_draw_sd": 0.06478,
+            "ibs_draw_iqr": 0.054259,
+            "pairwise_risk_spearman_mean": 0.200349,
+            "pairwise_risk_spearman_sd": 0.264019,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.649111,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.018828,
+              "quintile_ece": 0.050898,
+              "quintile_slope": 1.492221
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.473602,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.02798,
+              "quintile_ece": 0.055179,
+              "quintile_slope": 0.534078
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.535587,
+          "uno_c_ci95_low": 0.505685,
+          "uno_c_ci95_high": 0.566446,
+          "ibs_mean": 0.245172,
+          "ibs_ci95_low": 0.20689,
+          "ibs_ci95_high": 0.289971,
+          "train_time_sec_mean": 5.9349,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.031247,
+            "uno_c_draw_iqr": 0.037233,
+            "ibs_draw_sd": 0.058597,
+            "ibs_draw_iqr": 0.045608,
+            "pairwise_risk_spearman_mean": 0.399088,
+            "pairwise_risk_spearman_sd": 0.195522,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.632768,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.002485,
+              "quintile_ece": 0.025363,
+              "quintile_slope": 1.358969
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.434834,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.010788,
+              "quintile_ece": 0.042451,
+              "quintile_slope": 0.603969
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.548558,
+          "uno_c_ci95_low": 0.516891,
+          "uno_c_ci95_high": 0.584259,
+          "ibs_mean": 0.225478,
+          "ibs_ci95_low": 0.182045,
+          "ibs_ci95_high": 0.274514,
+          "train_time_sec_mean": 10.0221,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.019715,
+            "uno_c_draw_iqr": 0.023161,
+            "ibs_draw_sd": 0.028986,
+            "ibs_draw_iqr": 0.021424,
+            "pairwise_risk_spearman_mean": 0.490373,
+            "pairwise_risk_spearman_sd": 0.147172,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.623343,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.00694,
+              "quintile_ece": 0.022647,
+              "quintile_slope": 1.282302
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.416752,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.028869,
+              "quintile_ece": 0.059614,
+              "quintile_slope": 0.404474
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.537463,
+        "uno_c_ci95_low": 0.513892,
+        "uno_c_ci95_high": 0.560587,
+        "ibs_mean": 0.232581,
+        "ibs_ci95_low": 0.19701,
+        "ibs_ci95_high": 0.273111,
+        "train_time_sec_mean": 6.5349,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "transmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_c_mean": 0.535156,
+          "uno_c_ci95_low": 0.514081,
+          "uno_c_ci95_high": 0.55605,
+          "ibs_mean": 0.307519,
+          "ibs_ci95_low": 0.26904,
+          "ibs_ci95_high": 0.347802,
+          "train_time_sec_mean": 6.7013,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.030574,
+            "uno_c_draw_iqr": 0.042761,
+            "ibs_draw_sd": 0.087507,
+            "ibs_draw_iqr": 0.096242,
+            "pairwise_risk_spearman_mean": 0.200583,
+            "pairwise_risk_spearman_sd": 0.186862,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.653142,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.022859,
+              "quintile_ece": 0.064552,
+              "quintile_slope": 0.595047
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.434587,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.011035,
+              "quintile_ece": 0.079928,
+              "quintile_slope": 0.518579
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.54577,
+          "uno_c_ci95_low": 0.521326,
+          "uno_c_ci95_high": 0.571126,
+          "ibs_mean": 0.314376,
+          "ibs_ci95_low": 0.26633,
+          "ibs_ci95_high": 0.36463,
+          "train_time_sec_mean": 11.2849,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.029563,
+            "uno_c_draw_iqr": 0.035381,
+            "ibs_draw_sd": 0.079215,
+            "ibs_draw_iqr": 0.060589,
+            "pairwise_risk_spearman_mean": 0.285188,
+            "pairwise_risk_spearman_sd": 0.159652,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.66259,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.032307,
+              "quintile_ece": 0.09299,
+              "quintile_slope": 0.48502
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.44446,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.001161,
+              "quintile_ece": 0.147906,
+              "quintile_slope": 0.265522
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.560769,
+          "uno_c_ci95_low": 0.52761,
+          "uno_c_ci95_high": 0.592633,
+          "ibs_mean": 0.268871,
+          "ibs_ci95_low": 0.218285,
+          "ibs_ci95_high": 0.327742,
+          "train_time_sec_mean": 19.1463,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.022302,
+            "uno_c_draw_iqr": 0.020205,
+            "ibs_draw_sd": 0.044331,
+            "ibs_draw_iqr": 0.044599,
+            "pairwise_risk_spearman_mean": 0.541349,
+            "pairwise_risk_spearman_sd": 0.109304,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.635194,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.004911,
+              "quintile_ece": 0.099967,
+              "quintile_slope": 0.468978
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.416971,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.02865,
+              "quintile_ece": 0.118029,
+              "quintile_slope": 0.390171
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.547232,
+        "uno_c_ci95_low": 0.523304,
+        "uno_c_ci95_high": 0.571288,
+        "ibs_mean": 0.296922,
+        "ibs_ci95_low": 0.251591,
+        "ibs_ci95_high": 0.346679,
+        "train_time_sec_mean": 12.3775,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "nnmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_c_mean": 0.518064,
+          "uno_c_ci95_low": 0.502655,
+          "uno_c_ci95_high": 0.534542,
+          "ibs_mean": 0.226238,
+          "ibs_ci95_low": 0.198622,
+          "ibs_ci95_high": 0.254567,
+          "train_time_sec_mean": 13.3851,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.029178,
+            "uno_c_draw_iqr": 0.026845,
+            "ibs_draw_sd": 0.05793,
+            "ibs_draw_iqr": 0.055759,
+            "pairwise_risk_spearman_mean": 0.095217,
+            "pairwise_risk_spearman_sd": 0.217092,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.632681,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.002397,
+              "quintile_ece": 0.034375,
+              "quintile_slope": 1.562332
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.461743,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.016121,
+              "quintile_ece": 0.066618,
+              "quintile_slope": 0.699429
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.522559,
+          "uno_c_ci95_low": 0.498049,
+          "uno_c_ci95_high": 0.547229,
+          "ibs_mean": 0.24583,
+          "ibs_ci95_low": 0.209232,
+          "ibs_ci95_high": 0.283759,
+          "train_time_sec_mean": 23.059,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.04068,
+            "uno_c_draw_iqr": 0.066966,
+            "ibs_draw_sd": 0.062001,
+            "ibs_draw_iqr": 0.052009,
+            "pairwise_risk_spearman_mean": 0.19428,
+            "pairwise_risk_spearman_sd": 0.173015,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.628016,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.002267,
+              "quintile_ece": 0.065046,
+              "quintile_slope": 1.964405
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.439309,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.006312,
+              "quintile_ece": 0.074904,
+              "quintile_slope": 0.086124
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.532155,
+          "uno_c_ci95_low": 0.504165,
+          "uno_c_ci95_high": 0.559588,
+          "ibs_mean": 0.225285,
+          "ibs_ci95_low": 0.186205,
+          "ibs_ci95_high": 0.270768,
+          "train_time_sec_mean": 46.5139,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.032303,
+            "uno_c_draw_iqr": 0.043067,
+            "ibs_draw_sd": 0.030147,
+            "ibs_draw_iqr": 0.017792,
+            "pairwise_risk_spearman_mean": 0.247327,
+            "pairwise_risk_spearman_sd": 0.21386,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.619428,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.010855,
+              "quintile_ece": 0.049826,
+              "quintile_slope": 1.686178
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.419147,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.026475,
+              "quintile_ece": 0.066284,
+              "quintile_slope": 0.569195
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.524259,
+        "uno_c_ci95_low": 0.505479,
+        "uno_c_ci95_high": 0.543311,
+        "ibs_mean": 0.232451,
+        "ibs_ci95_low": 0.19913,
+        "ibs_ci95_high": 0.270224,
+        "train_time_sec_mean": 27.6527,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "rsf_c16": {
+      "by_context_size": {
+        "50": {
+          "uno_c_mean": 0.516982,
+          "uno_c_ci95_low": 0.500256,
+          "uno_c_ci95_high": 0.534685,
+          "ibs_mean": 0.221157,
+          "ibs_ci95_low": 0.198367,
+          "ibs_ci95_high": 0.24573,
+          "train_time_sec_mean": 2.094,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.030681,
+            "uno_c_draw_iqr": 0.035126,
+            "ibs_draw_sd": 0.042141,
+            "ibs_draw_iqr": 0.033326,
+            "pairwise_risk_spearman_mean": 0.105515,
+            "pairwise_risk_spearman_sd": 0.182443,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.640503,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.01022,
+              "quintile_ece": 0.030223,
+              "quintile_slope": 1.871627
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.491289,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.045668,
+              "quintile_ece": 0.056535,
+              "quintile_slope": 1.142228
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.524234,
+          "uno_c_ci95_low": 0.500752,
+          "uno_c_ci95_high": 0.546782,
+          "ibs_mean": 0.237508,
+          "ibs_ci95_low": 0.20599,
+          "ibs_ci95_high": 0.270168,
+          "train_time_sec_mean": 2.1179,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.025739,
+            "uno_c_draw_iqr": 0.022254,
+            "ibs_draw_sd": 0.045111,
+            "ibs_draw_iqr": 0.04061,
+            "pairwise_risk_spearman_mean": 0.225109,
+            "pairwise_risk_spearman_sd": 0.129661,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.645856,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.015573,
+              "quintile_ece": 0.027636,
+              "quintile_slope": 1.41732
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.473707,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.028086,
+              "quintile_ece": 0.045562,
+              "quintile_slope": 0.953478
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.55077,
+          "uno_c_ci95_low": 0.521592,
+          "uno_c_ci95_high": 0.582351,
+          "ibs_mean": 0.224301,
+          "ibs_ci95_low": 0.18763,
+          "ibs_ci95_high": 0.265998,
+          "train_time_sec_mean": 2.2407,
+          "infer_time_sec_mean": 0.0,
+          "stability": {
+            "uno_c_draw_sd": 0.030534,
+            "uno_c_draw_iqr": 0.046267,
+            "ibs_draw_sd": 0.022432,
+            "ibs_draw_iqr": 0.026507,
+            "pairwise_risk_spearman_mean": 0.455043,
+            "pairwise_risk_spearman_sd": 0.106069,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.62997,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": -0.000313,
+              "quintile_ece": 0.025643,
+              "quintile_slope": 1.194721
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.448901,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.00328,
+              "quintile_ece": 0.018662,
+              "quintile_slope": 0.908837
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.530662,
+        "uno_c_ci95_low": 0.511006,
+        "uno_c_ci95_high": 0.549888,
+        "ibs_mean": 0.227655,
+        "ibs_ci95_low": 0.19911,
+        "ibs_ci95_high": 0.260576,
+        "train_time_sec_mean": 2.1509,
+        "infer_time_sec_mean": 0.0
+      }
+    },
+    "sic_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_c_mean": 0.527549,
+          "uno_c_ci95_low": 0.513737,
+          "uno_c_ci95_high": 0.541208,
+          "ibs_mean": 0.219542,
+          "ibs_ci95_low": 0.203141,
+          "ibs_ci95_high": 0.236383,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0718,
+          "stability": {
+            "uno_c_draw_sd": 0.032748,
+            "uno_c_draw_iqr": 0.035415,
+            "ibs_draw_sd": 0.038861,
+            "ibs_draw_iqr": 0.035891,
+            "pairwise_risk_spearman_mean": 0.05966,
+            "pairwise_risk_spearman_sd": 0.239883,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.640903,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.01062,
+              "quintile_ece": 0.070197,
+              "quintile_slope": 3.490342
+            },
+            "1825d": {
+              "n_draws_covering": 11,
+              "n_patients": 448,
+              "pred_surv_overall": 0.386938,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.058683,
+              "quintile_ece": 0.075274,
+              "quintile_slope": 1.123174
+            }
+          }
+        },
+        "30": {
+          "uno_c_mean": 0.524081,
+          "uno_c_ci95_low": 0.501268,
+          "uno_c_ci95_high": 0.546232,
+          "ibs_mean": 0.22214,
+          "ibs_ci95_low": 0.198104,
+          "ibs_ci95_high": 0.248429,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0613,
+          "stability": {
+            "uno_c_draw_sd": 0.020893,
+            "uno_c_draw_iqr": 0.023214,
+            "ibs_draw_sd": 0.045575,
+            "ibs_draw_iqr": 0.039248,
+            "pairwise_risk_spearman_mean": 0.17368,
+            "pairwise_risk_spearman_sd": 0.20877,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.648289,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.018006,
+              "quintile_ece": 0.050544,
+              "quintile_slope": 2.375719
+            },
+            "1825d": {
+              "n_draws_covering": 16,
+              "n_patients": 448,
+              "pred_surv_overall": 0.383282,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.06234,
+              "quintile_ece": 0.060142,
+              "quintile_slope": 1.996211
+            }
+          }
+        },
+        "50": {
+          "uno_c_mean": 0.533054,
+          "uno_c_ci95_low": 0.512103,
+          "uno_c_ci95_high": 0.554116,
+          "ibs_mean": 0.212094,
+          "ibs_ci95_low": 0.18421,
+          "ibs_ci95_high": 0.242947,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0574,
+          "stability": {
+            "uno_c_draw_sd": 0.023877,
+            "uno_c_draw_iqr": 0.03478,
+            "ibs_draw_sd": 0.047212,
+            "ibs_draw_iqr": 0.048354,
+            "pairwise_risk_spearman_mean": 0.179973,
+            "pairwise_risk_spearman_sd": 0.181804,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.660119,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.029836,
+              "quintile_ece": 0.047249,
+              "quintile_slope": 2.804178
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.400236,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.045385,
+              "quintile_ece": 0.087185,
+              "quintile_slope": 2.444769
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.541948,
+          "uno_c_ci95_low": 0.51508,
+          "uno_c_ci95_high": 0.567789,
+          "ibs_mean": 0.23303,
+          "ibs_ci95_low": 0.196512,
+          "ibs_ci95_high": 0.275775,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0582,
+          "stability": {
+            "uno_c_draw_sd": 0.026416,
+            "uno_c_draw_iqr": 0.030077,
+            "ibs_draw_sd": 0.054501,
+            "ibs_draw_iqr": 0.048272,
+            "pairwise_risk_spearman_mean": 0.336935,
+            "pairwise_risk_spearman_sd": 0.154924,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.664064,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.03378,
+              "quintile_ece": 0.060526,
+              "quintile_slope": 2.323763
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.402208,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.043413,
+              "quintile_ece": 0.061649,
+              "quintile_slope": 0.947958
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.548725,
+          "uno_c_ci95_low": 0.513285,
+          "uno_c_ci95_high": 0.584548,
+          "ibs_mean": 0.22192,
+          "ibs_ci95_low": 0.17845,
+          "ibs_ci95_high": 0.272092,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0516,
+          "stability": {
+            "uno_c_draw_sd": 0.024319,
+            "uno_c_draw_iqr": 0.02378,
+            "ibs_draw_sd": 0.027797,
+            "ibs_draw_iqr": 0.03583,
+            "pairwise_risk_spearman_mean": 0.52399,
+            "pairwise_risk_spearman_sd": 0.115077,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.662873,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.032589,
+              "quintile_ece": 0.033507,
+              "quintile_slope": 1.116002
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.412717,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": -0.032904,
+              "quintile_ece": 0.032967,
+              "quintile_slope": 0.888915
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.541242,
+        "uno_c_ci95_low": 0.51656,
+        "uno_c_ci95_high": 0.565791,
+        "ibs_mean": 0.222348,
+        "ibs_ci95_low": 0.187426,
+        "ibs_ci95_high": 0.263287,
+        "train_time_sec_mean": 0.0,
+        "infer_time_sec_mean": 0.0557
+      }
+    },
+    "survivalpfn_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_c_mean": 0.516494,
+          "uno_c_ci95_low": 0.504261,
+          "uno_c_ci95_high": 0.529338,
+          "ibs_mean": 0.259245,
+          "ibs_ci95_low": 0.240624,
+          "ibs_ci95_high": 0.277944,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0311,
+          "stability": {
+            "uno_c_draw_sd": 0.029754,
+            "uno_c_draw_iqr": 0.046671,
+            "ibs_draw_sd": 0.052068,
+            "ibs_draw_iqr": 0.056864,
+            "pairwise_risk_spearman_mean": 0.042416,
+            "pairwise_risk_spearman_sd": 0.250063,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.705093,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.074809,
+              "quintile_ece": 0.07489,
+              "quintile_slope": 1.094212
+            },
+            "1825d": {
+              "n_draws_covering": 11,
+              "n_patients": 448,
+              "pred_surv_overall": 0.518718,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.073097,
+              "quintile_ece": 0.081038,
+              "quintile_slope": 0.310485
+            }
+          }
+        },
+        "30": {
+          "uno_c_mean": 0.521072,
+          "uno_c_ci95_low": 0.503224,
+          "uno_c_ci95_high": 0.539133,
+          "ibs_mean": 0.254799,
+          "ibs_ci95_low": 0.231427,
+          "ibs_ci95_high": 0.279114,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0256,
+          "stability": {
+            "uno_c_draw_sd": 0.020403,
+            "uno_c_draw_iqr": 0.022785,
+            "ibs_draw_sd": 0.038359,
+            "ibs_draw_iqr": 0.02293,
+            "pairwise_risk_spearman_mean": 0.115776,
+            "pairwise_risk_spearman_sd": 0.244492,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.688163,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.05788,
+              "quintile_ece": 0.065474,
+              "quintile_slope": 0.806032
+            },
+            "1825d": {
+              "n_draws_covering": 16,
+              "n_patients": 448,
+              "pred_surv_overall": 0.461869,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.016247,
+              "quintile_ece": 0.045292,
+              "quintile_slope": 0.585947
+            }
+          }
+        },
+        "50": {
+          "uno_c_mean": 0.523189,
+          "uno_c_ci95_low": 0.504112,
+          "uno_c_ci95_high": 0.542512,
+          "ibs_mean": 0.233528,
+          "ibs_ci95_low": 0.206396,
+          "ibs_ci95_high": 0.265166,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0255,
+          "stability": {
+            "uno_c_draw_sd": 0.025466,
+            "uno_c_draw_iqr": 0.024394,
+            "ibs_draw_sd": 0.0496,
+            "ibs_draw_iqr": 0.053521,
+            "pairwise_risk_spearman_mean": 0.155418,
+            "pairwise_risk_spearman_sd": 0.219862,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.669216,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.038932,
+              "quintile_ece": 0.04125,
+              "quintile_slope": 0.995
+            },
+            "1825d": {
+              "n_draws_covering": 18,
+              "n_patients": 448,
+              "pred_surv_overall": 0.466844,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.021222,
+              "quintile_ece": 0.076255,
+              "quintile_slope": 0.615897
+            }
+          }
+        },
+        "100": {
+          "uno_c_mean": 0.53518,
+          "uno_c_ci95_low": 0.51044,
+          "uno_c_ci95_high": 0.56054,
+          "ibs_mean": 0.240634,
+          "ibs_ci95_low": 0.204868,
+          "ibs_ci95_high": 0.2809,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0259,
+          "stability": {
+            "uno_c_draw_sd": 0.01904,
+            "uno_c_draw_iqr": 0.022617,
+            "ibs_draw_sd": 0.054865,
+            "ibs_draw_iqr": 0.046788,
+            "pairwise_risk_spearman_mean": 0.304348,
+            "pairwise_risk_spearman_sd": 0.191971,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.660373,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.03009,
+              "quintile_ece": 0.046902,
+              "quintile_slope": 0.85733
+            },
+            "1825d": {
+              "n_draws_covering": 19,
+              "n_patients": 448,
+              "pred_surv_overall": 0.448787,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.003165,
+              "quintile_ece": 0.059462,
+              "quintile_slope": 0.207932
+            }
+          }
+        },
+        "200": {
+          "uno_c_mean": 0.553492,
+          "uno_c_ci95_low": 0.516717,
+          "uno_c_ci95_high": 0.587757,
+          "ibs_mean": 0.2162,
+          "ibs_ci95_low": 0.173799,
+          "ibs_ci95_high": 0.263271,
+          "train_time_sec_mean": 0.0,
+          "infer_time_sec_mean": 0.0254,
+          "stability": {
+            "uno_c_draw_sd": 0.026297,
+            "uno_c_draw_iqr": 0.039556,
+            "ibs_draw_sd": 0.024174,
+            "ibs_draw_iqr": 0.024546,
+            "pairwise_risk_spearman_mean": 0.623043,
+            "pairwise_risk_spearman_sd": 0.122538,
+            "n_draw_pairs": 190
+          },
+          "calibration": {
+            "730d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.657452,
+              "obs_km_surv_overall": 0.630283,
+              "calibration_in_the_large": 0.027169,
+              "quintile_ece": 0.034944,
+              "quintile_slope": 0.830989
+            },
+            "1825d": {
+              "n_draws_covering": 20,
+              "n_patients": 448,
+              "pred_surv_overall": 0.451359,
+              "obs_km_surv_overall": 0.445621,
+              "calibration_in_the_large": 0.005737,
+              "quintile_ece": 0.032515,
+              "quintile_slope": 0.733806
+            }
+          }
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_c_mean": 0.537287,
+        "uno_c_ci95_low": 0.512975,
+        "uno_c_ci95_high": 0.562543,
+        "ibs_mean": 0.230121,
+        "ibs_ci95_low": 0.195163,
+        "ibs_ci95_high": 0.266446,
+        "train_time_sec_mean": 0.0,
+        "infer_time_sec_mean": 0.0256
+      }
+    }
+  },
+  "paired_comparisons": {
+    "survival_icmil_minus_ridge_cox_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_diff_mean": 0.003976,
+          "uno_diff_ci95_low": -0.001578,
+          "uno_diff_ci95_high": 0.009441,
+          "ibs_diff_mean": 0.004183,
+          "ibs_diff_ci95_low": -0.001194,
+          "ibs_diff_ci95_high": 0.009601
+        },
+        "30": {
+          "uno_diff_mean": 0.006852,
+          "uno_diff_ci95_low": -0.002095,
+          "uno_diff_ci95_high": 0.015943,
+          "ibs_diff_mean": 0.00189,
+          "ibs_diff_ci95_low": -0.003438,
+          "ibs_diff_ci95_high": 0.007956
+        },
+        "50": {
+          "uno_diff_mean": 0.00635,
+          "uno_diff_ci95_low": -0.002454,
+          "uno_diff_ci95_high": 0.014871,
+          "ibs_diff_mean": 0.001411,
+          "ibs_diff_ci95_low": -0.001323,
+          "ibs_diff_ci95_high": 0.004246
+        },
+        "100": {
+          "uno_diff_mean": 0.00726,
+          "uno_diff_ci95_low": -0.007397,
+          "uno_diff_ci95_high": 0.022433,
+          "ibs_diff_mean": -0.000989,
+          "ibs_diff_ci95_low": -0.003838,
+          "ibs_diff_ci95_high": 0.002079
+        },
+        "200": {
+          "uno_diff_mean": -0.005893,
+          "uno_diff_ci95_low": -0.02021,
+          "uno_diff_ci95_high": 0.008427,
+          "ibs_diff_mean": -0.001176,
+          "ibs_diff_ci95_low": -0.009159,
+          "ibs_diff_ci95_high": 0.005748
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.002573,
+        "uno_diff_ci95_low": -0.006697,
+        "uno_diff_ci95_high": 0.012597,
+        "ibs_diff_mean": -0.000251,
+        "ibs_diff_ci95_low": -0.00331,
+        "ibs_diff_ci95_high": 0.002771
+      }
+    },
+    "survival_icmil_minus_abmil_cox": {
+      "by_context_size": {
+        "20": {
+          "uno_diff_mean": 0.005357,
+          "uno_diff_ci95_low": -0.001041,
+          "uno_diff_ci95_high": 0.01203,
+          "ibs_diff_mean": -0.007637,
+          "ibs_diff_ci95_low": -0.013969,
+          "ibs_diff_ci95_high": -0.001389
+        },
+        "30": {
+          "uno_diff_mean": 0.005634,
+          "uno_diff_ci95_low": -0.005723,
+          "uno_diff_ci95_high": 0.016969,
+          "ibs_diff_mean": -0.02166,
+          "ibs_diff_ci95_low": -0.028355,
+          "ibs_diff_ci95_high": -0.01547
+        },
+        "50": {
+          "uno_diff_mean": 0.007701,
+          "uno_diff_ci95_low": -0.001189,
+          "uno_diff_ci95_high": 0.016176,
+          "ibs_diff_mean": -0.018429,
+          "ibs_diff_ci95_low": -0.026493,
+          "ibs_diff_ci95_high": -0.011364
+        },
+        "100": {
+          "uno_diff_mean": 0.007726,
+          "uno_diff_ci95_low": -0.006965,
+          "uno_diff_ci95_high": 0.022896,
+          "ibs_diff_mean": -0.024728,
+          "ibs_diff_ci95_low": -0.039321,
+          "ibs_diff_ci95_high": -0.011663
+        },
+        "200": {
+          "uno_diff_mean": 0.000224,
+          "uno_diff_ci95_low": -0.013729,
+          "uno_diff_ci95_high": 0.014331,
+          "ibs_diff_mean": -0.013424,
+          "ibs_diff_ci95_low": -0.0321,
+          "ibs_diff_ci95_high": 0.002493
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.005217,
+        "uno_diff_ci95_low": -0.004523,
+        "uno_diff_ci95_high": 0.01544,
+        "ibs_diff_mean": -0.01886,
+        "ibs_diff_ci95_low": -0.032204,
+        "ibs_diff_ci95_high": -0.00779
+      }
+    },
+    "survival_icmil_minus_clam_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_diff_mean": 0.010483,
+          "uno_diff_ci95_low": 0.000718,
+          "uno_diff_ci95_high": 0.020065,
+          "ibs_diff_mean": -0.018736,
+          "ibs_diff_ci95_low": -0.026006,
+          "ibs_diff_ci95_high": -0.01188
+        },
+        "100": {
+          "uno_diff_mean": 0.007623,
+          "uno_diff_ci95_low": -0.006412,
+          "uno_diff_ci95_high": 0.022838,
+          "ibs_diff_mean": -0.025115,
+          "ibs_diff_ci95_low": -0.039311,
+          "ibs_diff_ci95_high": -0.011816
+        },
+        "200": {
+          "uno_diff_mean": 0.009704,
+          "uno_diff_ci95_low": -0.006357,
+          "uno_diff_ci95_high": 0.024385,
+          "ibs_diff_mean": -0.015175,
+          "ibs_diff_ci95_low": -0.032489,
+          "ibs_diff_ci95_high": 0.000617
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.00927,
+        "uno_diff_ci95_low": -0.001449,
+        "uno_diff_ci95_high": 0.019699,
+        "ibs_diff_mean": -0.019675,
+        "ibs_diff_ci95_low": -0.032566,
+        "ibs_diff_ci95_high": -0.008624
+      }
+    },
+    "survival_icmil_minus_dsmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_diff_mean": 0.007998,
+          "uno_diff_ci95_low": -0.009124,
+          "uno_diff_ci95_high": 0.024034,
+          "ibs_diff_mean": -0.013183,
+          "ibs_diff_ci95_low": -0.018642,
+          "ibs_diff_ci95_high": -0.007687
+        },
+        "100": {
+          "uno_diff_mean": 0.017284,
+          "uno_diff_ci95_low": -0.003092,
+          "uno_diff_ci95_high": 0.038076,
+          "ibs_diff_mean": -0.01775,
+          "ibs_diff_ci95_low": -0.028408,
+          "ibs_diff_ci95_high": -0.007934
+        },
+        "200": {
+          "uno_diff_mean": 0.015012,
+          "uno_diff_ci95_low": -0.004662,
+          "uno_diff_ci95_high": 0.034417,
+          "ibs_diff_mean": -0.011476,
+          "ibs_diff_ci95_low": -0.023989,
+          "ibs_diff_ci95_high": -2.7e-05
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.013432,
+        "uno_diff_ci95_low": -0.002597,
+        "uno_diff_ci95_high": 0.029219,
+        "ibs_diff_mean": -0.014136,
+        "ibs_diff_ci95_low": -0.022987,
+        "ibs_diff_ci95_high": -0.006104
+      }
+    },
+    "survival_icmil_minus_transmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_diff_mean": 0.001086,
+          "uno_diff_ci95_low": -0.008381,
+          "uno_diff_ci95_high": 0.011062,
+          "ibs_diff_mean": -0.093609,
+          "ibs_diff_ci95_low": -0.110874,
+          "ibs_diff_ci95_high": -0.076204
+        },
+        "100": {
+          "uno_diff_mean": 0.007102,
+          "uno_diff_ci95_low": -0.007582,
+          "uno_diff_ci95_high": 0.021196,
+          "ibs_diff_mean": -0.086954,
+          "ibs_diff_ci95_low": -0.109069,
+          "ibs_diff_ci95_high": -0.067985
+        },
+        "200": {
+          "uno_diff_mean": 0.002802,
+          "uno_diff_ci95_low": -0.012524,
+          "uno_diff_ci95_high": 0.018342,
+          "ibs_diff_mean": -0.054869,
+          "ibs_diff_ci95_low": -0.079591,
+          "ibs_diff_ci95_high": -0.031666
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.003663,
+        "uno_diff_ci95_low": -0.005918,
+        "uno_diff_ci95_high": 0.013206,
+        "ibs_diff_mean": -0.078477,
+        "ibs_diff_ci95_low": -0.099603,
+        "ibs_diff_ci95_high": -0.060057
+      }
+    },
+    "survival_icmil_minus_nnmil_cox": {
+      "by_context_size": {
+        "50": {
+          "uno_diff_mean": 0.018178,
+          "uno_diff_ci95_low": 0.005043,
+          "uno_diff_ci95_high": 0.031981,
+          "ibs_diff_mean": -0.012327,
+          "ibs_diff_ci95_low": -0.016769,
+          "ibs_diff_ci95_high": -0.008121
+        },
+        "100": {
+          "uno_diff_mean": 0.030312,
+          "uno_diff_ci95_low": 0.007824,
+          "uno_diff_ci95_high": 0.050921,
+          "ibs_diff_mean": -0.018407,
+          "ibs_diff_ci95_low": -0.028076,
+          "ibs_diff_ci95_high": -0.010118
+        },
+        "200": {
+          "uno_diff_mean": 0.031415,
+          "uno_diff_ci95_low": 0.012194,
+          "uno_diff_ci95_high": 0.050547,
+          "ibs_diff_mean": -0.011283,
+          "ibs_diff_ci95_low": -0.023274,
+          "ibs_diff_ci95_high": -0.000656
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.026635,
+        "uno_diff_ci95_low": 0.010418,
+        "uno_diff_ci95_high": 0.041372,
+        "ibs_diff_mean": -0.014006,
+        "ibs_diff_ci95_low": -0.0218,
+        "ibs_diff_ci95_high": -0.007189
+      }
+    },
+    "survival_icmil_minus_rsf_c16": {
+      "by_context_size": {
+        "50": {
+          "uno_diff_mean": 0.01926,
+          "uno_diff_ci95_low": 0.008149,
+          "uno_diff_ci95_high": 0.031196,
+          "ibs_diff_mean": -0.007246,
+          "ibs_diff_ci95_low": -0.011417,
+          "ibs_diff_ci95_high": -0.002436
+        },
+        "100": {
+          "uno_diff_mean": 0.028637,
+          "uno_diff_ci95_low": 0.010239,
+          "uno_diff_ci95_high": 0.046694,
+          "ibs_diff_mean": -0.010085,
+          "ibs_diff_ci95_low": -0.014708,
+          "ibs_diff_ci95_high": -0.004984
+        },
+        "200": {
+          "uno_diff_mean": 0.0128,
+          "uno_diff_ci95_low": -0.004717,
+          "uno_diff_ci95_high": 0.030645,
+          "ibs_diff_mean": -0.010299,
+          "ibs_diff_ci95_low": -0.01852,
+          "ibs_diff_ci95_high": -0.002851
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.020233,
+        "uno_diff_ci95_low": 0.00871,
+        "uno_diff_ci95_high": 0.031853,
+        "ibs_diff_mean": -0.00921,
+        "ibs_diff_ci95_low": -0.013262,
+        "ibs_diff_ci95_high": -0.005183
+      }
+    },
+    "survival_icmil_minus_sic_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_diff_mean": 0.002629,
+          "uno_diff_ci95_low": -0.005483,
+          "uno_diff_ci95_high": 0.01062,
+          "ibs_diff_mean": 0.011477,
+          "ibs_diff_ci95_low": 0.00391,
+          "ibs_diff_ci95_high": 0.019136
+        },
+        "30": {
+          "uno_diff_mean": 0.011783,
+          "uno_diff_ci95_low": 0.000981,
+          "uno_diff_ci95_high": 0.021998,
+          "ibs_diff_mean": 0.008476,
+          "ibs_diff_ci95_low": 0.002772,
+          "ibs_diff_ci95_high": 0.013876
+        },
+        "50": {
+          "uno_diff_mean": 0.003188,
+          "uno_diff_ci95_low": -0.008807,
+          "uno_diff_ci95_high": 0.01465,
+          "ibs_diff_mean": 0.001816,
+          "ibs_diff_ci95_low": -0.003992,
+          "ibs_diff_ci95_high": 0.007092
+        },
+        "100": {
+          "uno_diff_mean": 0.010924,
+          "uno_diff_ci95_low": -0.004909,
+          "uno_diff_ci95_high": 0.027178,
+          "ibs_diff_mean": -0.005607,
+          "ibs_diff_ci95_low": -0.013812,
+          "ibs_diff_ci95_high": 0.001758
+        },
+        "200": {
+          "uno_diff_mean": 0.014845,
+          "uno_diff_ci95_low": -0.002153,
+          "uno_diff_ci95_high": 0.031896,
+          "ibs_diff_mean": -0.007918,
+          "ibs_diff_ci95_low": -0.02136,
+          "ibs_diff_ci95_high": 0.004224
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.009652,
+        "uno_diff_ci95_low": -0.002818,
+        "uno_diff_ci95_high": 0.021168,
+        "ibs_diff_mean": -0.003903,
+        "ibs_diff_ci95_low": -0.01226,
+        "ibs_diff_ci95_high": 0.00387
+      }
+    },
+    "survival_icmil_minus_survivalpfn_c16": {
+      "by_context_size": {
+        "20": {
+          "uno_diff_mean": 0.013685,
+          "uno_diff_ci95_low": 0.004922,
+          "uno_diff_ci95_high": 0.023133,
+          "ibs_diff_mean": -0.028226,
+          "ibs_diff_ci95_low": -0.032434,
+          "ibs_diff_ci95_high": -0.024397
+        },
+        "30": {
+          "uno_diff_mean": 0.014792,
+          "uno_diff_ci95_low": 0.001849,
+          "uno_diff_ci95_high": 0.029623,
+          "ibs_diff_mean": -0.024183,
+          "ibs_diff_ci95_low": -0.030199,
+          "ibs_diff_ci95_high": -0.018332
+        },
+        "50": {
+          "uno_diff_mean": 0.013054,
+          "uno_diff_ci95_low": 0.002208,
+          "uno_diff_ci95_high": 0.02415,
+          "ibs_diff_mean": -0.019617,
+          "ibs_diff_ci95_low": -0.026992,
+          "ibs_diff_ci95_high": -0.012764
+        },
+        "100": {
+          "uno_diff_mean": 0.017691,
+          "uno_diff_ci95_low": 0.002395,
+          "uno_diff_ci95_high": 0.033922,
+          "ibs_diff_mean": -0.013211,
+          "ibs_diff_ci95_low": -0.022657,
+          "ibs_diff_ci95_high": -0.00563
+        },
+        "200": {
+          "uno_diff_mean": 0.010079,
+          "uno_diff_ci95_low": -0.00349,
+          "uno_diff_ci95_high": 0.024141,
+          "ibs_diff_mean": -0.002198,
+          "ibs_diff_ci95_low": -0.014126,
+          "ibs_diff_ci95_high": 0.008684
+        }
+      },
+      "avg_over_50_100_200": {
+        "uno_diff_mean": 0.013608,
+        "uno_diff_ci95_low": 0.00256,
+        "uno_diff_ci95_high": 0.024737,
+        "ibs_diff_mean": -0.011676,
+        "ibs_diff_ci95_low": -0.020483,
+        "ibs_diff_ci95_high": -0.003983
+      }
+    }
+  },
+  "shuffle_checks_survival_icmil": {
+    "20": {
+      "uno_normal_mean": 0.530179,
+      "uno_ctx_label_shuffle_mean": 0.512368,
+      "uno_query_bag_shuffle_mean": 0.492716,
+      "uno_drop_ctx_shuffle": 0.017811,
+      "spearman_normal_vs_ctx_shuffle_mean": 0.008556,
+      "ibs_normal_mean": 0.231019,
+      "ibs_ctx_label_shuffle_mean": 0.242854,
+      "ibs_query_bag_shuffle_mean": 0.241449
+    },
+    "30": {
+      "uno_normal_mean": 0.535863,
+      "uno_ctx_label_shuffle_mean": 0.515767,
+      "uno_query_bag_shuffle_mean": 0.51188,
+      "uno_drop_ctx_shuffle": 0.020097,
+      "spearman_normal_vs_ctx_shuffle_mean": 0.026589,
+      "ibs_normal_mean": 0.230616,
+      "ibs_ctx_label_shuffle_mean": 0.238643,
+      "ibs_query_bag_shuffle_mean": 0.232052
+    },
+    "50": {
+      "uno_normal_mean": 0.536242,
+      "uno_ctx_label_shuffle_mean": 0.493689,
+      "uno_query_bag_shuffle_mean": 0.503005,
+      "uno_drop_ctx_shuffle": 0.042553,
+      "spearman_normal_vs_ctx_shuffle_mean": -0.025424,
+      "ibs_normal_mean": 0.213911,
+      "ibs_ctx_label_shuffle_mean": 0.218492,
+      "ibs_query_bag_shuffle_mean": 0.215547
+    },
+    "100": {
+      "uno_normal_mean": 0.552871,
+      "uno_ctx_label_shuffle_mean": 0.495386,
+      "uno_query_bag_shuffle_mean": 0.492012,
+      "uno_drop_ctx_shuffle": 0.057485,
+      "spearman_normal_vs_ctx_shuffle_mean": 0.038252,
+      "ibs_normal_mean": 0.227423,
+      "ibs_ctx_label_shuffle_mean": 0.227258,
+      "ibs_query_bag_shuffle_mean": 0.22941
+    },
+    "200": {
+      "uno_normal_mean": 0.56357,
+      "uno_ctx_label_shuffle_mean": 0.50446,
+      "uno_query_bag_shuffle_mean": 0.493899,
+      "uno_drop_ctx_shuffle": 0.059111,
+      "spearman_normal_vs_ctx_shuffle_mean": 0.016029,
+      "ibs_normal_mean": 0.214002,
+      "ibs_ctx_label_shuffle_mean": 0.215766,
+      "ibs_query_bag_shuffle_mean": 0.217474
+    },
+    "avg_over_50_100_200": {
+      "uno_normal_mean": 0.550895,
+      "uno_ctx_label_shuffle_mean": 0.497845,
+      "uno_query_bag_shuffle_mean": 0.496306,
+      "uno_drop_ctx_shuffle": 0.053049,
+      "spearman_normal_vs_ctx_shuffle_mean": 0.009619
+    }
+  }
+}

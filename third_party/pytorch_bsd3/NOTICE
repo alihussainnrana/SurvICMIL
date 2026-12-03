@@ -1,0 +1,8 @@
+# PyTorch Notice (BSD 3-Clause License)
+
+`TransformerEncoderLayer` in `icmil/models/blocks.py` (`#L93-L165`) and
+`survicmil/models/blocks.py` (`#L93-L165`) is modified from `torch.nn.modules.transformer`
+(PyTorch v2.6.0, `https://github.com/pytorch/pytorch`), licensed under the BSD 3-Clause License
+(`third_party/pytorch_bsd3/LICENSE`), and was incorporated via **ICMIL**
+(`https://github.com/injurise/ICMIL`, commit `0cc4c608`) to enforce asymmetric context-to-query
+datapoint attention.

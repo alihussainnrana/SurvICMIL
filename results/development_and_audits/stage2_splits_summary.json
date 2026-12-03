@@ -1,0 +1,69 @@
+{
+  "n_total_patients": 763,
+  "locked_test": {
+    "n_patients": 153,
+    "fraction_actual": 0.200524,
+    "n_os_events": 43,
+    "os_event_rate": 0.281046,
+    "n_recurrence_events": 35,
+    "n_has_wsi": 136
+  },
+  "dev_pool": {
+    "n_patients": 610,
+    "fraction_actual": 0.799476,
+    "n_os_events": 170,
+    "os_event_rate": 0.278689,
+    "n_recurrence_events": 142,
+    "n_has_wsi": 565
+  },
+  "wsi_dev_pool": {
+    "n_patients": 565,
+    "n_excluded_no_primary_wsi": 45,
+    "n_os_events": 155,
+    "os_event_rate": 0.274336,
+    "n_recurrence_events": 126
+  },
+  "repeated_draws": {
+    "context_50": {
+      "context_size": 50,
+      "query_size": 515,
+      "n_draws": 20,
+      "context_os_events_min_max": [
+        14,
+        14
+      ],
+      "query_os_events_min_max": [
+        141,
+        141
+      ]
+    },
+    "context_100": {
+      "context_size": 100,
+      "query_size": 465,
+      "n_draws": 20,
+      "context_os_events_min_max": [
+        27,
+        27
+      ],
+      "query_os_events_min_max": [
+        128,
+        128
+      ]
+    },
+    "context_200": {
+      "context_size": 200,
+      "query_size": 365,
+      "n_draws": 20,
+      "context_os_events_min_max": [
+        55,
+        55
+      ],
+      "query_os_events_min_max": [
+        100,
+        100
+      ]
+    }
+  },
+  "total_draw_files_json": 60,
+  "total_draw_files_csv": 60
+}

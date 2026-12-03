@@ -1,0 +1,1439 @@
+{
+  "disclaimer": "EXPLORATORY \u2014 AI-derived TIL maps (TCGA-SBU-TIL-Maps, Stony Brook Inception-V4 2022), NOT pathologist ground truth. Zero survival outcomes used.",
+  "cohort": "TCGA-HNSC C=200 draw=0 (248 query slides)",
+  "seed": 20261201,
+  "n_subsets": 50000,
+  "script_sha256": "bf3b368930a33a702c5281b5d9652ffae7957c3903d129d17f9ca894aa8a2d14",
+  "manifest_sha256": "8a4e514ce6114b50d61968b245799d749defb1f1ad7a8d52efdcd796c8950c82",
+  "checkpoint_sha256": "6b6d526b909360f0ecc46692733e500c4a77d80426d1a2d607890c7a4b6a5e90",
+  "abmil_refit_parity": {
+    "pearson_r": 0.9999999999998862,
+    "max_abs_diff": 1.1324882507324219e-06
+  },
+  "icmil_50k_parity": {
+    "pearson_r_vs_frozen_ens50": 0.9992866488900315,
+    "max_abs_diff_vs_frozen_ens50": 0.003873327534794857,
+    "gpu_elapsed_sec": 1536.81
+  },
+  "alignment_gate_summary": {
+    "passed": true,
+    "n_slides_checked": 248,
+    "n_failed_5pct": 0,
+    "fractional_w_ratio_min_max": [
+      0.99336,
+      1.000227
+    ],
+    "fractional_h_ratio_min_max": [
+      0.98915,
+      1.000219
+    ],
+    "cohort_median_dice_orig": 0.937,
+    "cohort_median_dice_rot180": 0.6755,
+    "visual_check_pngs": [
+      "<REPO_ROOT>/results\\heatmap_til\\alignment_check_slide1_TCGA-4P-AA8J.png",
+      "<REPO_ROOT>/results\\heatmap_til\\alignment_check_slide2_TCGA-CV-6952.png",
+      "<REPO_ROOT>/results\\heatmap_til\\alignment_check_slide3_TCGA-UF-A7JV.png"
+    ]
+  },
+  "fractional_primary": {
+    "label": "EXPLORATORY \u2014 AI-DERIVED TIL MAPS, NOT PATHOLOGIST GROUND TRUTH (FRACTIONAL_PRIMARY)",
+    "seed": 20261201,
+    "tile_filter_rules": {
+      "tissue_frac_min": 0.5,
+      "pen_ink_frac_max": 0.05,
+      "til_coverage_min": 0.5,
+      "min_valid_tiles_per_slide": 20
+    },
+    "tile_filter_summary": {
+      "n_slides": 248,
+      "total_tiles_raw": 200686,
+      "total_removed_tissue_frac_lt_050": 14714,
+      "total_removed_pen_ink_ge_005": 2178,
+      "total_removed_til_cov_or_nan": 0,
+      "total_removed_combined": 16554,
+      "total_tiles_kept": 184132,
+      "pct_tiles_removed_overall": 8.249,
+      "pct_removed_tissue_frac": 7.332,
+      "pct_removed_pen_ink": 1.085,
+      "n_slides_with_any_pen_ink_removed": 69,
+      "per_slide_removed_median": 58.0,
+      "per_slide_removed_iqr": [
+        38.75,
+        78.25
+      ],
+      "per_slide_removed_min_max": [
+        3,
+        350
+      ],
+      "per_slide_kept_median": 760.5,
+      "per_slide_kept_min_max": [
+        0,
+        1883
+      ],
+      "excluded_slides": [
+        {
+          "patient_id": "TCGA-DQ-5631",
+          "exclusion_reason": "kept_tiles<20(0)",
+          "n_tiles_kept": 0
+        }
+      ]
+    },
+    "reliability_summary": {
+      "n_slides_total": 248,
+      "n_slides_r_ge_070": 247,
+      "n_slides_r_lt_070": 1,
+      "split_half_r_median": 0.930857,
+      "split_half_r_mean": 0.925196,
+      "split_half_r_iqr": [
+        0.907715,
+        0.954365
+      ],
+      "split_half_r_min_max": [
+        0.427579,
+        0.996335
+      ],
+      "split_half_r_sb_median": 0.96419
+    },
+    "main_all_slides": {
+      "n_slides_in_subset": 248,
+      "co_primary_plain_spearman": {
+        "n_slides": 247,
+        "median": 0.042713,
+        "median_ci95": [
+          0.006759,
+          0.088771
+        ],
+        "mean": 0.047256,
+        "mean_ci95": [
+          0.013502,
+          0.081236
+        ],
+        "q25": -0.135687,
+        "q75": 0.231112,
+        "iqr": 0.3668,
+        "min": -0.570806,
+        "max": 0.72441,
+        "n_neg": 105,
+        "frac_neg": 0.425101,
+        "wilcoxon_stat": 12469.0,
+        "wilcoxon_p_two_sided": 0.011370226836983618
+      },
+      "co_primary_partial_spearman": {
+        "n_slides": 247,
+        "median": 0.036299,
+        "median_ci95": [
+          0.004483,
+          0.079636
+        ],
+        "mean": 0.037211,
+        "mean_ci95": [
+          0.003465,
+          0.069731
+        ],
+        "q25": -0.136987,
+        "q75": 0.221774,
+        "iqr": 0.358761,
+        "min": -0.599584,
+        "max": 0.675545,
+        "n_neg": 107,
+        "frac_neg": 0.433198,
+        "wilcoxon_stat": 13097.0,
+        "wilcoxon_p_two_sided": 0.048564270814012295
+      },
+      "supporting_delta_til_neg_minus_pos": {
+        "n_slides": 247,
+        "median": 0.001971,
+        "median_ci95": [
+          -0.007614,
+          0.009834
+        ],
+        "mean": 0.005292,
+        "mean_ci95": [
+          -0.003673,
+          0.014571
+        ],
+        "q25": -0.033778,
+        "q75": 0.037486,
+        "iqr": 0.071265,
+        "min": -0.207665,
+        "max": 0.449997,
+        "n_neg": 121,
+        "frac_neg": 0.489879,
+        "wilcoxon_stat": 14631.0,
+        "wilcoxon_p_two_sided": 0.5434234315689433
+      },
+      "negative_control_rot180_plain": {
+        "n_slides": 247,
+        "median": 0.02517,
+        "median_ci95": [
+          0.001987,
+          0.061261
+        ],
+        "mean": 0.038331,
+        "mean_ci95": [
+          0.017361,
+          0.058893
+        ],
+        "q25": -0.077278,
+        "q75": 0.14506,
+        "iqr": 0.222338,
+        "min": -0.466061,
+        "max": 0.514646,
+        "n_neg": 105,
+        "frac_neg": 0.425101,
+        "wilcoxon_stat": 11531.0,
+        "wilcoxon_p_two_sided": 0.0007637191310198957
+      },
+      "negative_control_rot180_partial": {
+        "n_slides": 247,
+        "median": 0.016821,
+        "median_ci95": [
+          -0.000832,
+          0.047474
+        ],
+        "mean": 0.03111,
+        "mean_ci95": [
+          0.010784,
+          0.051492
+        ],
+        "q25": -0.076095,
+        "q75": 0.140222,
+        "iqr": 0.216317,
+        "min": -0.443744,
+        "max": 0.513756,
+        "n_neg": 109,
+        "frac_neg": 0.441296,
+        "wilcoxon_stat": 12217.0,
+        "wilcoxon_p_two_sided": 0.005863716063387905
+      },
+      "paired_real_minus_rot180_plain": {
+        "n_slides": 247,
+        "median": -0.016269,
+        "median_ci95": [
+          -0.04723,
+          0.047189
+        ],
+        "mean": 0.008924,
+        "mean_ci95": [
+          -0.030662,
+          0.048413
+        ],
+        "q25": -0.213933,
+        "q75": 0.202333,
+        "iqr": 0.416266,
+        "min": -0.982829,
+        "max": 0.986296,
+        "n_neg": 128,
+        "frac_neg": 0.518219,
+        "wilcoxon_stat": 15115.0,
+        "wilcoxon_p_two_sided": 0.8594736466900463
+      },
+      "paired_real_minus_rot180_partial": {
+        "n_slides": 247,
+        "median": -0.018054,
+        "median_ci95": [
+          -0.057728,
+          0.046188
+        ],
+        "mean": 0.006101,
+        "mean_ci95": [
+          -0.033586,
+          0.045872
+        ],
+        "q25": -0.209939,
+        "q75": 0.205116,
+        "iqr": 0.415055,
+        "min": -0.986662,
+        "max": 1.002214,
+        "n_neg": 130,
+        "frac_neg": 0.526316,
+        "wilcoxon_stat": 15291.0,
+        "wilcoxon_p_two_sided": 0.9836745073598048
+      },
+      "negative_control_cross_slide_null": {
+        "n_slides": 247,
+        "n_permutations": 100,
+        "plain_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.042713,
+          "null_median_of_medians": 0.002638,
+          "null_mean_of_medians": 0.003076,
+          "null_sd": 0.005479,
+          "null_p025": -0.006487,
+          "null_p975": 0.014432,
+          "null_min": -0.007575,
+          "null_max": 0.017036,
+          "emp_p_one_sided_less_equal": 1.0,
+          "emp_p_two_sided": 0.009901
+        },
+        "partial_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.036299,
+          "null_median_of_medians": 0.00306,
+          "null_mean_of_medians": 0.002705,
+          "null_sd": 0.00532,
+          "null_p025": -0.00698,
+          "null_p975": 0.014167,
+          "null_min": -0.010821,
+          "null_max": 0.01582,
+          "emp_p_one_sided_less_equal": 1.0,
+          "emp_p_two_sided": 0.009901
+        }
+      },
+      "secondary_slide_icmil_risk_vs_mean_til": {
+        "n_slides": 247,
+        "spearman_rho": -0.193572,
+        "ci95": [
+          -0.314401,
+          -0.072254
+        ],
+        "p_two_sided": 0.0022449889150125556
+      },
+      "abmil_descriptive_only": {
+        "governance_note": "Two-sided, descriptive only. No SurvivalICMIL-vs-ABMIL superiority claim.",
+        "plain_spearman": {
+          "n_slides": 247,
+          "median": -0.156667,
+          "median_ci95": [
+            -0.183538,
+            -0.134607
+          ],
+          "mean": -0.143253,
+          "mean_ci95": [
+            -0.166689,
+            -0.118622
+          ],
+          "q25": -0.274478,
+          "q75": -0.02954,
+          "iqr": 0.244938,
+          "min": -0.601402,
+          "max": 0.588901,
+          "n_neg": 196,
+          "frac_neg": 0.793522,
+          "wilcoxon_stat": 4279.0,
+          "wilcoxon_p_two_sided": 9.465916558186414e-23
+        },
+        "partial_spearman": {
+          "n_slides": 247,
+          "median": -0.178207,
+          "median_ci95": [
+            -0.200543,
+            -0.153397
+          ],
+          "mean": -0.161988,
+          "mean_ci95": [
+            -0.18451,
+            -0.138535
+          ],
+          "q25": -0.28032,
+          "q75": -0.057228,
+          "iqr": 0.223092,
+          "min": -0.618346,
+          "max": 0.587026,
+          "n_neg": 204,
+          "frac_neg": 0.825911,
+          "wilcoxon_stat": 3211.0,
+          "wilcoxon_p_two_sided": 4.8922525784187676e-27
+        },
+        "stratified_by_abmil_risk_sign": {
+          "abmil_risk_gt_0": {
+            "n_slides": 129,
+            "median": -0.134607,
+            "median_ci95": [
+              -0.163246,
+              -0.102651
+            ],
+            "mean": -0.132634,
+            "mean_ci95": [
+              -0.162841,
+              -0.102333
+            ],
+            "q25": -0.256245,
+            "q75": -0.012601,
+            "iqr": 0.243644,
+            "min": -0.601402,
+            "max": 0.284441,
+            "n_neg": 97,
+            "frac_neg": 0.751938,
+            "wilcoxon_stat": 1214.0,
+            "wilcoxon_p_two_sided": 2.533612378992621e-12
+          },
+          "abmil_risk_le_0": {
+            "n_slides": 118,
+            "median": -0.190217,
+            "median_ci95": [
+              -0.218002,
+              -0.15236
+            ],
+            "mean": -0.154863,
+            "mean_ci95": [
+              -0.190799,
+              -0.117529
+            ],
+            "q25": -0.275758,
+            "q75": -0.041417,
+            "iqr": 0.234341,
+            "min": -0.564225,
+            "max": 0.588901,
+            "n_neg": 99,
+            "frac_neg": 0.838983,
+            "wilcoxon_stat": 976.0,
+            "wilcoxon_p_two_sided": 1.0016071911285747e-11
+          }
+        },
+        "icmil_abs_delta_risk_vs_til_descriptive": {
+          "n_slides": 247,
+          "median": -0.003061,
+          "median_ci95": [
+            -0.020541,
+            0.015744
+          ],
+          "mean": -0.013811,
+          "mean_ci95": [
+            -0.03162,
+            0.00391
+          ],
+          "q25": -0.095092,
+          "q75": 0.090262,
+          "iqr": 0.185355,
+          "min": -0.641673,
+          "max": 0.355977,
+          "n_neg": 125,
+          "frac_neg": 0.506073,
+          "wilcoxon_stat": 14459.0,
+          "wilcoxon_p_two_sided": 0.4468557354546646
+        },
+        "slide_abmil_risk_vs_mean_til_descriptive": {
+          "n_slides": 247,
+          "spearman_rho": -0.245443,
+          "ci95": [
+            -0.366138,
+            -0.121334
+          ],
+          "p_two_sided": 9.712963948956942e-05
+        }
+      }
+    },
+    "sensitivity_reliability_r_ge_070": {
+      "n_slides_in_subset": 247,
+      "co_primary_plain_spearman": {
+        "n_slides": 246,
+        "median": 0.040579,
+        "median_ci95": [
+          0.006527,
+          0.087149
+        ],
+        "mean": 0.045804,
+        "mean_ci95": [
+          0.012022,
+          0.078803
+        ],
+        "q25": -0.138788,
+        "q75": 0.229138,
+        "iqr": 0.367926,
+        "min": -0.570806,
+        "max": 0.72441,
+        "n_neg": 105,
+        "frac_neg": 0.426829,
+        "wilcoxon_stat": 12457.0,
+        "wilcoxon_p_two_sided": 0.014416067375456192
+      },
+      "co_primary_partial_spearman": {
+        "n_slides": 246,
+        "median": 0.034376,
+        "median_ci95": [
+          -0.002287,
+          0.078964
+        ],
+        "mean": 0.035726,
+        "mean_ci95": [
+          0.001418,
+          0.068396
+        ],
+        "q25": -0.137724,
+        "q75": 0.219288,
+        "iqr": 0.357012,
+        "min": -0.599584,
+        "max": 0.675545,
+        "n_neg": 107,
+        "frac_neg": 0.434959,
+        "wilcoxon_stat": 13084.0,
+        "wilcoxon_p_two_sided": 0.05936174502847164
+      },
+      "supporting_delta_til_neg_minus_pos": {
+        "n_slides": 246,
+        "median": 0.002334,
+        "median_ci95": [
+          -0.007158,
+          0.009985
+        ],
+        "mean": 0.005668,
+        "mean_ci95": [
+          -0.003162,
+          0.014841
+        ],
+        "q25": -0.033464,
+        "q75": 0.037565,
+        "iqr": 0.071029,
+        "min": -0.207665,
+        "max": 0.449997,
+        "n_neg": 120,
+        "frac_neg": 0.487805,
+        "wilcoxon_stat": 14409.0,
+        "wilcoxon_p_two_sided": 0.48423217242219785
+      },
+      "negative_control_rot180_plain": {
+        "n_slides": 246,
+        "median": 0.025206,
+        "median_ci95": [
+          0.002768,
+          0.061261
+        ],
+        "mean": 0.039015,
+        "mean_ci95": [
+          0.018128,
+          0.059644
+        ],
+        "q25": -0.076999,
+        "q75": 0.145252,
+        "iqr": 0.222251,
+        "min": -0.466061,
+        "max": 0.514646,
+        "n_neg": 104,
+        "frac_neg": 0.422764,
+        "wilcoxon_stat": 11353.0,
+        "wilcoxon_p_two_sided": 0.0005927652346285997
+      },
+      "negative_control_rot180_partial": {
+        "n_slides": 246,
+        "median": 0.017709,
+        "median_ci95": [
+          -0.000832,
+          0.048708
+        ],
+        "mean": 0.031948,
+        "mean_ci95": [
+          0.011986,
+          0.05209
+        ],
+        "q25": -0.071934,
+        "q75": 0.14035,
+        "iqr": 0.212284,
+        "min": -0.443744,
+        "max": 0.513756,
+        "n_neg": 108,
+        "frac_neg": 0.439024,
+        "wilcoxon_stat": 12014.0,
+        "wilcoxon_p_two_sided": 0.004465605990206423
+      },
+      "paired_real_minus_rot180_plain": {
+        "n_slides": 246,
+        "median": -0.017769,
+        "median_ci95": [
+          -0.051537,
+          0.047189
+        ],
+        "mean": 0.006789,
+        "mean_ci95": [
+          -0.032172,
+          0.047046
+        ],
+        "q25": -0.214529,
+        "q75": 0.200692,
+        "iqr": 0.415221,
+        "min": -0.982829,
+        "max": 0.986296,
+        "n_neg": 128,
+        "frac_neg": 0.520325,
+        "wilcoxon_stat": 15107.0,
+        "wilcoxon_p_two_sided": 0.9404216479449604
+      },
+      "paired_real_minus_rot180_partial": {
+        "n_slides": 246,
+        "median": -0.018998,
+        "median_ci95": [
+          -0.061824,
+          0.042119
+        ],
+        "mean": 0.003778,
+        "mean_ci95": [
+          -0.03621,
+          0.043763
+        ],
+        "q25": -0.210782,
+        "q75": 0.202616,
+        "iqr": 0.413398,
+        "min": -0.986662,
+        "max": 1.002214,
+        "n_neg": 130,
+        "frac_neg": 0.528455,
+        "wilcoxon_stat": 15097.0,
+        "wilcoxon_p_two_sided": 0.9333022685553956
+      },
+      "negative_control_cross_slide_null": {
+        "n_slides": 246,
+        "n_permutations": 100,
+        "plain_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.040579,
+          "null_median_of_medians": 0.003232,
+          "null_mean_of_medians": 0.003384,
+          "null_sd": 0.005774,
+          "null_p025": -0.00624,
+          "null_p975": 0.013011,
+          "null_min": -0.011363,
+          "null_max": 0.02422,
+          "emp_p_one_sided_less_equal": 1.0,
+          "emp_p_two_sided": 0.009901
+        },
+        "partial_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.034376,
+          "null_median_of_medians": 0.002954,
+          "null_mean_of_medians": 0.003072,
+          "null_sd": 0.005065,
+          "null_p025": -0.006484,
+          "null_p975": 0.010514,
+          "null_min": -0.009955,
+          "null_max": 0.019767,
+          "emp_p_one_sided_less_equal": 1.0,
+          "emp_p_two_sided": 0.009901
+        }
+      },
+      "secondary_slide_icmil_risk_vs_mean_til": {
+        "n_slides": 246,
+        "spearman_rho": -0.193463,
+        "ci95": [
+          -0.312364,
+          -0.066834
+        ],
+        "p_two_sided": 0.002305746870000956
+      },
+      "abmil_descriptive_only": {
+        "governance_note": "Two-sided, descriptive only. No SurvivalICMIL-vs-ABMIL superiority claim.",
+        "plain_spearman": {
+          "n_slides": 246,
+          "median": -0.156741,
+          "median_ci95": [
+            -0.183538,
+            -0.136441
+          ],
+          "mean": -0.14623,
+          "mean_ci95": [
+            -0.16877,
+            -0.124159
+          ],
+          "q25": -0.274491,
+          "q75": -0.029585,
+          "iqr": 0.244906,
+          "min": -0.601402,
+          "max": 0.557831,
+          "n_neg": 196,
+          "frac_neg": 0.796748,
+          "wilcoxon_stat": 4033.0,
+          "wilcoxon_p_two_sided": 1.7384256858055725e-23
+        },
+        "partial_spearman": {
+          "n_slides": 246,
+          "median": -0.179825,
+          "median_ci95": [
+            -0.203064,
+            -0.153233
+          ],
+          "mean": -0.165033,
+          "mean_ci95": [
+            -0.187062,
+            -0.142179
+          ],
+          "q25": -0.280535,
+          "q75": -0.061498,
+          "iqr": 0.219037,
+          "min": -0.618346,
+          "max": 0.557799,
+          "n_neg": 204,
+          "frac_neg": 0.829268,
+          "wilcoxon_stat": 2965.0,
+          "wilcoxon_p_two_sided": 7.185714417811681e-28
+        },
+        "stratified_by_abmil_risk_sign": {
+          "abmil_risk_gt_0": {
+            "n_slides": 129,
+            "median": -0.134607,
+            "median_ci95": [
+              -0.163246,
+              -0.102651
+            ],
+            "mean": -0.132634,
+            "mean_ci95": [
+              -0.16225,
+              -0.103224
+            ],
+            "q25": -0.256245,
+            "q75": -0.012601,
+            "iqr": 0.243644,
+            "min": -0.601402,
+            "max": 0.284441,
+            "n_neg": 97,
+            "frac_neg": 0.751938,
+            "wilcoxon_stat": 1214.0,
+            "wilcoxon_p_two_sided": 2.533612378992621e-12
+          },
+          "abmil_risk_le_0": {
+            "n_slides": 117,
+            "median": -0.194382,
+            "median_ci95": [
+              -0.219667,
+              -0.154527
+            ],
+            "mean": -0.161219,
+            "mean_ci95": [
+              -0.195924,
+              -0.125523
+            ],
+            "q25": -0.276176,
+            "q75": -0.04706,
+            "iqr": 0.229116,
+            "min": -0.564225,
+            "max": 0.557831,
+            "n_neg": 99,
+            "frac_neg": 0.846154,
+            "wilcoxon_stat": 858.0,
+            "wilcoxon_p_two_sided": 1.7407896277142975e-12
+          }
+        },
+        "icmil_abs_delta_risk_vs_til_descriptive": {
+          "n_slides": 246,
+          "median": -0.002861,
+          "median_ci95": [
+            -0.020541,
+            0.015943
+          ],
+          "mean": -0.013433,
+          "mean_ci95": [
+            -0.032043,
+            0.004763
+          ],
+          "q25": -0.094782,
+          "q75": 0.090497,
+          "iqr": 0.185279,
+          "min": -0.641673,
+          "max": 0.355977,
+          "n_neg": 124,
+          "frac_neg": 0.504065,
+          "wilcoxon_stat": 14413.0,
+          "wilcoxon_p_two_sided": 0.4864716947512494
+        },
+        "slide_abmil_risk_vs_mean_til_descriptive": {
+          "n_slides": 246,
+          "spearman_rho": -0.245515,
+          "ci95": [
+            -0.364299,
+            -0.117545
+          ],
+          "p_two_sided": 9.989010691322618e-05
+        }
+      }
+    }
+  },
+  "binary_sensitivity": {
+    "label": "EXPLORATORY \u2014 AI-DERIVED TIL MAPS, NOT PATHOLOGIST GROUND TRUTH (BINARY_SENSITIVITY)",
+    "seed": 20261201,
+    "tile_filter_rules": {
+      "tissue_frac_min": 0.5,
+      "pen_ink_frac_max": 0.05,
+      "til_coverage_min": 0.5,
+      "min_valid_tiles_per_slide": 20
+    },
+    "tile_filter_summary": {
+      "n_slides": 248,
+      "total_tiles_raw": 200686,
+      "total_removed_tissue_frac_lt_050": 14714,
+      "total_removed_pen_ink_ge_005": 2178,
+      "total_removed_til_cov_or_nan": 0,
+      "total_removed_combined": 16554,
+      "total_tiles_kept": 184132,
+      "pct_tiles_removed_overall": 8.249,
+      "pct_removed_tissue_frac": 7.332,
+      "pct_removed_pen_ink": 1.085,
+      "n_slides_with_any_pen_ink_removed": 69,
+      "per_slide_removed_median": 58.0,
+      "per_slide_removed_iqr": [
+        38.75,
+        78.25
+      ],
+      "per_slide_removed_min_max": [
+        3,
+        350
+      ],
+      "per_slide_kept_median": 760.5,
+      "per_slide_kept_min_max": [
+        0,
+        1883
+      ],
+      "excluded_slides": [
+        {
+          "patient_id": "TCGA-DQ-5631",
+          "exclusion_reason": "kept_tiles<20(0)",
+          "n_tiles_kept": 0
+        }
+      ]
+    },
+    "reliability_summary": {
+      "n_slides_total": 248,
+      "n_slides_r_ge_070": 247,
+      "n_slides_r_lt_070": 1,
+      "split_half_r_median": 0.930857,
+      "split_half_r_mean": 0.925196,
+      "split_half_r_iqr": [
+        0.907715,
+        0.954365
+      ],
+      "split_half_r_min_max": [
+        0.427579,
+        0.996335
+      ],
+      "split_half_r_sb_median": 0.96419
+    },
+    "main_all_slides": {
+      "n_slides_in_subset": 248,
+      "co_primary_plain_spearman": {
+        "n_slides": 247,
+        "median": 0.016574,
+        "median_ci95": [
+          -0.031924,
+          0.061831
+        ],
+        "mean": 0.010691,
+        "mean_ci95": [
+          -0.0206,
+          0.042397
+        ],
+        "q25": -0.163607,
+        "q75": 0.180762,
+        "iqr": 0.344369,
+        "min": -0.681434,
+        "max": 0.705574,
+        "n_neg": 116,
+        "frac_neg": 0.469636,
+        "wilcoxon_stat": 14652.0,
+        "wilcoxon_p_two_sided": 0.5558872937713704
+      },
+      "co_primary_partial_spearman": {
+        "n_slides": 247,
+        "median": 0.013764,
+        "median_ci95": [
+          -0.044258,
+          0.048327
+        ],
+        "mean": 0.002954,
+        "mean_ci95": [
+          -0.028015,
+          0.033282
+        ],
+        "q25": -0.175806,
+        "q75": 0.17847,
+        "iqr": 0.354276,
+        "min": -0.691525,
+        "max": 0.559293,
+        "n_neg": 119,
+        "frac_neg": 0.481781,
+        "wilcoxon_stat": 15167.0,
+        "wilcoxon_p_two_sided": 0.8959482236854923
+      },
+      "supporting_delta_til_neg_minus_pos": {
+        "n_slides": 247,
+        "median": 0.002596,
+        "median_ci95": [
+          -0.002509,
+          0.011855
+        ],
+        "mean": 0.011409,
+        "mean_ci95": [
+          0.002175,
+          0.021257
+        ],
+        "q25": -0.024942,
+        "q75": 0.042868,
+        "iqr": 0.067809,
+        "min": -0.210612,
+        "max": 0.494586,
+        "n_neg": 114,
+        "frac_neg": 0.461538,
+        "wilcoxon_stat": 13101.0,
+        "wilcoxon_p_two_sided": 0.04897162662144689
+      },
+      "negative_control_rot180_plain": {
+        "n_slides": 246,
+        "median": 0.024432,
+        "median_ci95": [
+          0.002737,
+          0.043772
+        ],
+        "mean": 0.028986,
+        "mean_ci95": [
+          0.009662,
+          0.048429
+        ],
+        "q25": -0.060871,
+        "q75": 0.128537,
+        "iqr": 0.189409,
+        "min": -0.475279,
+        "max": 0.552137,
+        "n_neg": 105,
+        "frac_neg": 0.426829,
+        "wilcoxon_stat": 11798.0,
+        "wilcoxon_p_two_sided": 0.0023927161083640873
+      },
+      "negative_control_rot180_partial": {
+        "n_slides": 246,
+        "median": 0.021164,
+        "median_ci95": [
+          0.000277,
+          0.039463
+        ],
+        "mean": 0.024441,
+        "mean_ci95": [
+          0.004439,
+          0.043701
+        ],
+        "q25": -0.063569,
+        "q75": 0.109229,
+        "iqr": 0.172797,
+        "min": -0.486957,
+        "max": 0.551626,
+        "n_neg": 106,
+        "frac_neg": 0.430894,
+        "wilcoxon_stat": 12309.0,
+        "wilcoxon_p_two_sided": 0.00990298847316812
+      },
+      "paired_real_minus_rot180_plain": {
+        "n_slides": 246,
+        "median": -0.017746,
+        "median_ci95": [
+          -0.071916,
+          0.031137
+        ],
+        "mean": -0.01678,
+        "mean_ci95": [
+          -0.054072,
+          0.020675
+        ],
+        "q25": -0.223432,
+        "q75": 0.158595,
+        "iqr": 0.382027,
+        "min": -0.908927,
+        "max": 0.980416,
+        "n_neg": 127,
+        "frac_neg": 0.51626,
+        "wilcoxon_stat": 13988.0,
+        "wilcoxon_p_two_sided": 0.2817733022778025
+      },
+      "paired_real_minus_rot180_partial": {
+        "n_slides": 246,
+        "median": -0.023882,
+        "median_ci95": [
+          -0.077256,
+          0.025321
+        ],
+        "mean": -0.02021,
+        "mean_ci95": [
+          -0.058697,
+          0.01766
+        ],
+        "q25": -0.233519,
+        "q75": 0.178649,
+        "iqr": 0.412168,
+        "min": -0.929123,
+        "max": 0.99408,
+        "n_neg": 129,
+        "frac_neg": 0.52439,
+        "wilcoxon_stat": 13819.0,
+        "wilcoxon_p_two_sided": 0.21959178660170664
+      },
+      "negative_control_cross_slide_null": {
+        "n_slides": 247,
+        "n_permutations": 100,
+        "plain_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.016574,
+          "null_median_of_medians": 0.003355,
+          "null_mean_of_medians": 0.003789,
+          "null_sd": 0.005455,
+          "null_p025": -0.006248,
+          "null_p975": 0.014966,
+          "null_min": -0.008164,
+          "null_max": 0.020493,
+          "emp_p_one_sided_less_equal": 0.980198,
+          "emp_p_two_sided": 0.029703
+        },
+        "partial_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.013764,
+          "null_median_of_medians": 0.002842,
+          "null_mean_of_medians": 0.00296,
+          "null_sd": 0.005585,
+          "null_p025": -0.006978,
+          "null_p975": 0.014019,
+          "null_min": -0.011531,
+          "null_max": 0.019233,
+          "emp_p_one_sided_less_equal": 0.960396,
+          "emp_p_two_sided": 0.049505
+        }
+      },
+      "secondary_slide_icmil_risk_vs_mean_til": {
+        "n_slides": 247,
+        "spearman_rho": -0.208611,
+        "ci95": [
+          -0.329246,
+          -0.087146
+        ],
+        "p_two_sided": 0.0009726742809568104
+      },
+      "abmil_descriptive_only": {
+        "governance_note": "Two-sided, descriptive only. No SurvivalICMIL-vs-ABMIL superiority claim.",
+        "plain_spearman": {
+          "n_slides": 247,
+          "median": -0.133653,
+          "median_ci95": [
+            -0.163685,
+            -0.113632
+          ],
+          "mean": -0.129866,
+          "mean_ci95": [
+            -0.152681,
+            -0.10725
+          ],
+          "q25": -0.242771,
+          "q75": -0.017521,
+          "iqr": 0.22525,
+          "min": -0.555262,
+          "max": 0.491728,
+          "n_neg": 194,
+          "frac_neg": 0.785425,
+          "wilcoxon_stat": 4630.0,
+          "wilcoxon_p_two_sided": 1.9960836671727394e-21
+        },
+        "partial_spearman": {
+          "n_slides": 247,
+          "median": -0.146077,
+          "median_ci95": [
+            -0.178085,
+            -0.125419
+          ],
+          "mean": -0.144853,
+          "mean_ci95": [
+            -0.166087,
+            -0.122748
+          ],
+          "q25": -0.258546,
+          "q75": -0.040078,
+          "iqr": 0.218469,
+          "min": -0.57228,
+          "max": 0.4926,
+          "n_neg": 201,
+          "frac_neg": 0.813765,
+          "wilcoxon_stat": 3619.0,
+          "wilcoxon_p_two_sided": 2.360357966988553e-25
+        },
+        "stratified_by_abmil_risk_sign": {
+          "abmil_risk_gt_0": {
+            "n_slides": 129,
+            "median": -0.113632,
+            "median_ci95": [
+              -0.145753,
+              -0.079403
+            ],
+            "mean": -0.113732,
+            "mean_ci95": [
+              -0.142863,
+              -0.084239
+            ],
+            "q25": -0.234285,
+            "q75": -0.00764,
+            "iqr": 0.226645,
+            "min": -0.555262,
+            "max": 0.275377,
+            "n_neg": 99,
+            "frac_neg": 0.767442,
+            "wilcoxon_stat": 1455.0,
+            "wilcoxon_p_two_sided": 1.2353617054148695e-10
+          },
+          "abmil_risk_le_0": {
+            "n_slides": 118,
+            "median": -0.166638,
+            "median_ci95": [
+              -0.209163,
+              -0.131425
+            ],
+            "mean": -0.147503,
+            "mean_ci95": [
+              -0.180992,
+              -0.112877
+            ],
+            "q25": -0.259013,
+            "q75": -0.034449,
+            "iqr": 0.224564,
+            "min": -0.542074,
+            "max": 0.491728,
+            "n_neg": 95,
+            "frac_neg": 0.805085,
+            "wilcoxon_stat": 932.0,
+            "wilcoxon_p_two_sided": 4.3773097052759186e-12
+          }
+        },
+        "icmil_abs_delta_risk_vs_til_descriptive": {
+          "n_slides": 247,
+          "median": 0.006126,
+          "median_ci95": [
+            -0.011819,
+            0.022377
+          ],
+          "mean": -0.009195,
+          "mean_ci95": [
+            -0.026165,
+            0.007539
+          ],
+          "q25": -0.098048,
+          "q75": 0.082398,
+          "iqr": 0.180447,
+          "min": -0.636452,
+          "max": 0.406821,
+          "n_neg": 119,
+          "frac_neg": 0.481781,
+          "wilcoxon_stat": 14914.0,
+          "wilcoxon_p_two_sided": 0.7219395698101749
+        },
+        "slide_abmil_risk_vs_mean_til_descriptive": {
+          "n_slides": 247,
+          "spearman_rho": -0.241943,
+          "ci95": [
+            -0.363421,
+            -0.116439
+          ],
+          "p_two_sided": 0.00012285935084266328
+        }
+      }
+    },
+    "sensitivity_reliability_r_ge_070": {
+      "n_slides_in_subset": 247,
+      "co_primary_plain_spearman": {
+        "n_slides": 246,
+        "median": 0.01589,
+        "median_ci95": [
+          -0.036743,
+          0.061831
+        ],
+        "mean": 0.009277,
+        "mean_ci95": [
+          -0.022066,
+          0.040733
+        ],
+        "q25": -0.165666,
+        "q75": 0.178511,
+        "iqr": 0.344178,
+        "min": -0.681434,
+        "max": 0.705574,
+        "n_neg": 116,
+        "frac_neg": 0.471545,
+        "wilcoxon_stat": 14631.0,
+        "wilcoxon_p_two_sided": 0.6165103421530358
+      },
+      "co_primary_partial_spearman": {
+        "n_slides": 246,
+        "median": 0.01248,
+        "median_ci95": [
+          -0.046365,
+          0.048327
+        ],
+        "mean": 0.001496,
+        "mean_ci95": [
+          -0.030184,
+          0.032394
+        ],
+        "q25": -0.176504,
+        "q75": 0.175809,
+        "iqr": 0.352313,
+        "min": -0.691525,
+        "max": 0.559293,
+        "n_neg": 119,
+        "frac_neg": 0.48374,
+        "wilcoxon_stat": 15147.0,
+        "wilcoxon_p_two_sided": 0.9689411246398902
+      },
+      "supporting_delta_til_neg_minus_pos": {
+        "n_slides": 246,
+        "median": 0.003233,
+        "median_ci95": [
+          -0.002164,
+          0.012085
+        ],
+        "mean": 0.011663,
+        "mean_ci95": [
+          0.002435,
+          0.021235
+        ],
+        "q25": -0.023978,
+        "q75": 0.042911,
+        "iqr": 0.066889,
+        "min": -0.210612,
+        "max": 0.494586,
+        "n_neg": 113,
+        "frac_neg": 0.45935,
+        "wilcoxon_stat": 12903.0,
+        "wilcoxon_p_two_sided": 0.04060748008352883
+      },
+      "negative_control_rot180_plain": {
+        "n_slides": 245,
+        "median": 0.024548,
+        "median_ci95": [
+          0.003149,
+          0.043806
+        ],
+        "mean": 0.029353,
+        "mean_ci95": [
+          0.009727,
+          0.048772
+        ],
+        "q25": -0.060321,
+        "q75": 0.128809,
+        "iqr": 0.18913,
+        "min": -0.475279,
+        "max": 0.552137,
+        "n_neg": 104,
+        "frac_neg": 0.42449,
+        "wilcoxon_stat": 11650.0,
+        "wilcoxon_p_two_sided": 0.0020862207821827445
+      },
+      "negative_control_rot180_partial": {
+        "n_slides": 245,
+        "median": 0.021436,
+        "median_ci95": [
+          0.000584,
+          0.039463
+        ],
+        "mean": 0.024809,
+        "mean_ci95": [
+          0.005843,
+          0.044033
+        ],
+        "q25": -0.062556,
+        "q75": 0.109288,
+        "iqr": 0.171844,
+        "min": -0.486957,
+        "max": 0.551626,
+        "n_neg": 105,
+        "frac_neg": 0.428571,
+        "wilcoxon_stat": 12154.0,
+        "wilcoxon_p_two_sided": 0.008695702876480686
+      },
+      "paired_real_minus_rot180_plain": {
+        "n_slides": 245,
+        "median": -0.021565,
+        "median_ci95": [
+          -0.074281,
+          0.027581
+        ],
+        "mean": -0.018562,
+        "mean_ci95": [
+          -0.055876,
+          0.019102
+        ],
+        "q25": -0.22705,
+        "q75": 0.157992,
+        "iqr": 0.385042,
+        "min": -0.908927,
+        "max": 0.980416,
+        "n_neg": 127,
+        "frac_neg": 0.518367,
+        "wilcoxon_stat": 13762.0,
+        "wilcoxon_p_two_sided": 0.23972058230525128
+      },
+      "paired_real_minus_rot180_partial": {
+        "n_slides": 245,
+        "median": -0.02389,
+        "median_ci95": [
+          -0.077771,
+          0.025174
+        ],
+        "mean": -0.022038,
+        "mean_ci95": [
+          -0.060154,
+          0.015912
+        ],
+        "q25": -0.234071,
+        "q75": 0.178587,
+        "iqr": 0.412658,
+        "min": -0.929123,
+        "max": 0.99408,
+        "n_neg": 129,
+        "frac_neg": 0.526531,
+        "wilcoxon_stat": 13593.0,
+        "wilcoxon_p_two_sided": 0.18421752435232963
+      },
+      "negative_control_cross_slide_null": {
+        "n_slides": 246,
+        "n_permutations": 100,
+        "plain_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.01589,
+          "null_median_of_medians": 0.003685,
+          "null_mean_of_medians": 0.003543,
+          "null_sd": 0.005255,
+          "null_p025": -0.006449,
+          "null_p975": 0.0137,
+          "null_min": -0.011577,
+          "null_max": 0.017099,
+          "emp_p_one_sided_less_equal": 0.990099,
+          "emp_p_two_sided": 0.019802
+        },
+        "partial_spearman": {
+          "n_permutations": 100,
+          "real_median_rho": 0.01248,
+          "null_median_of_medians": 0.002809,
+          "null_mean_of_medians": 0.003099,
+          "null_sd": 0.004997,
+          "null_p025": -0.005932,
+          "null_p975": 0.012897,
+          "null_min": -0.009222,
+          "null_max": 0.015721,
+          "emp_p_one_sided_less_equal": 0.970297,
+          "emp_p_two_sided": 0.039604
+        }
+      },
+      "secondary_slide_icmil_risk_vs_mean_til": {
+        "n_slides": 246,
+        "spearman_rho": -0.212363,
+        "ci95": [
+          -0.33115,
+          -0.086659
+        ],
+        "p_two_sided": 0.0008019085400193354
+      },
+      "abmil_descriptive_only": {
+        "governance_note": "Two-sided, descriptive only. No SurvivalICMIL-vs-ABMIL superiority claim.",
+        "plain_spearman": {
+          "n_slides": 246,
+          "median": -0.135972,
+          "median_ci95": [
+            -0.163036,
+            -0.114739
+          ],
+          "mean": -0.132226,
+          "mean_ci95": [
+            -0.153662,
+            -0.11094
+          ],
+          "q25": -0.243273,
+          "q75": -0.018916,
+          "iqr": 0.224357,
+          "min": -0.555262,
+          "max": 0.491728,
+          "n_neg": 194,
+          "frac_neg": 0.788618,
+          "wilcoxon_stat": 4393.0,
+          "wilcoxon_p_two_sided": 4.257764207583464e-22
+        },
+        "partial_spearman": {
+          "n_slides": 246,
+          "median": -0.146787,
+          "median_ci95": [
+            -0.179508,
+            -0.127695
+          ],
+          "mean": -0.147273,
+          "mean_ci95": [
+            -0.168486,
+            -0.125656
+          ],
+          "q25": -0.259327,
+          "q75": -0.041289,
+          "iqr": 0.218038,
+          "min": -0.57228,
+          "max": 0.4926,
+          "n_neg": 201,
+          "frac_neg": 0.817073,
+          "wilcoxon_stat": 3382.0,
+          "wilcoxon_p_two_sided": 4.1200181583307787e-26
+        },
+        "stratified_by_abmil_risk_sign": {
+          "abmil_risk_gt_0": {
+            "n_slides": 129,
+            "median": -0.113632,
+            "median_ci95": [
+              -0.145753,
+              -0.079403
+            ],
+            "mean": -0.113732,
+            "mean_ci95": [
+              -0.142328,
+              -0.085196
+            ],
+            "q25": -0.234285,
+            "q75": -0.00764,
+            "iqr": 0.226645,
+            "min": -0.555262,
+            "max": 0.275377,
+            "n_neg": 99,
+            "frac_neg": 0.767442,
+            "wilcoxon_stat": 1455.0,
+            "wilcoxon_p_two_sided": 1.2353617054148695e-10
+          },
+          "abmil_risk_le_0": {
+            "n_slides": 117,
+            "median": -0.168422,
+            "median_ci95": [
+              -0.209163,
+              -0.132008
+            ],
+            "mean": -0.152617,
+            "mean_ci95": [
+              -0.185405,
+              -0.119109
+            ],
+            "q25": -0.260126,
+            "q75": -0.03584,
+            "iqr": 0.224286,
+            "min": -0.542074,
+            "max": 0.491728,
+            "n_neg": 95,
+            "frac_neg": 0.811966,
+            "wilcoxon_stat": 821.0,
+            "wilcoxon_p_two_sided": 8.401099174783911e-13
+          }
+        },
+        "icmil_abs_delta_risk_vs_til_descriptive": {
+          "n_slides": 246,
+          "median": 0.00656,
+          "median_ci95": [
+            -0.011819,
+            0.023151
+          ],
+          "mean": -0.008791,
+          "mean_ci95": [
+            -0.026272,
+            0.008218
+          ],
+          "q25": -0.096046,
+          "q75": 0.082887,
+          "iqr": 0.178932,
+          "min": -0.636452,
+          "max": 0.406821,
+          "n_neg": 118,
+          "frac_neg": 0.479675,
+          "wilcoxon_stat": 14873.0,
+          "wilcoxon_p_two_sided": 0.7762642426486046
+        },
+        "slide_abmil_risk_vs_mean_til_descriptive": {
+          "n_slides": 246,
+          "spearman_rho": -0.244737,
+          "ci95": [
+            -0.364191,
+            -0.116378
+          ],
+          "p_two_sided": 0.00010525744143761686
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 1740.66
+}

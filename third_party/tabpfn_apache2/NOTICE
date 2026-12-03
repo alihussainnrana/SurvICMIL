@@ -1,0 +1,7 @@
+# TabPFN Notice (Apache License 2.0)
+
+`LowerPrecisionLayerNorm` in `icmil/models/attention.py` (`#L8-L24`) and
+`survicmil/models/attention.py` (`#L8-L24`) originates from **TabPFN v2.6** (PriorLabs,
+`https://github.com/PriorLabs/TabPFN`), licensed under the Apache License, Version 2.0
+(`third_party/tabpfn_apache2/LICENSE`), and was incorporated via **ICMIL**
+(`https://github.com/injurise/ICMIL`, commit `0cc4c608`).

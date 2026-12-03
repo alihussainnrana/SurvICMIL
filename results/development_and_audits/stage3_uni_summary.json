@@ -1,0 +1,106 @@
+{
+  "archive": "WSI_UNI_encodings.zip",
+  "archive_bytes": 9648590675,
+  "n_primary_tumor_slides": 709,
+  "n_lymph_node_slides_excluded": 369,
+  "n_unique_patients_with_primary_slide": 701,
+  "n_patients_with_2_primary_slides": 8,
+  "embedding_dim": 1024,
+  "patches_per_slide": {
+    "min": 86,
+    "p25": 1472.0,
+    "median": 2904.0,
+    "mean": 2929.62,
+    "p75": 4133.0,
+    "max": 8674,
+    "total_patches": 2077101
+  },
+  "extraction_parameters_verified": {
+    "scanner": "3DHistech P1000",
+    "native_magnification": "82.44x (0.1213 um/px)",
+    "tile_size_level0_px": "2048 x 2048 px (stride 2048 px, non-overlapping)",
+    "physical_tile_size_um": "248.4 x 248.4 um",
+    "encoder_input_resize_px": "224 x 224 px (~1.11 um/px, ~9-10x effective magnification)",
+    "encoder": "MahmoodLab UNI (ViT-L/16, 1024-d) via CLAM",
+    "verified_min_coord_step_px_mode": 2048,
+    "sources": [
+      "https://hancock.research.fau.eu/download ('UNI encodings [CLAM]: Non-overlapping tiles of size and stride (2048, 2048)')",
+      "Doerrich et al., Nature Communications 16, 7163 (2025), Methods ('0.1213 um per pixel, corresponding to a magnification of 82.44x')",
+      "HDF5 /coords dataset verification inside WSI_UNI_encodings.zip (step = 2048 px)"
+    ]
+  },
+  "context_only_pca_summary": [
+    {
+      "context_size": 50,
+      "pca_dim_target": 16,
+      "effective_dim": 16,
+      "explained_var_mean": 0.7905966863937641,
+      "explained_var_min": 0.7756537655530471,
+      "explained_var_max": 0.8076468089777645
+    },
+    {
+      "context_size": 50,
+      "pca_dim_target": 32,
+      "effective_dim": 32,
+      "explained_var_mean": 0.9441127839860115,
+      "explained_var_min": 0.9389150035100318,
+      "explained_var_max": 0.9482020902992914
+    },
+    {
+      "context_size": 50,
+      "pca_dim_target": 64,
+      "effective_dim": 49,
+      "explained_var_mean": 1.0,
+      "explained_var_min": 0.9999999999999994,
+      "explained_var_max": 1.0000000000000004
+    },
+    {
+      "context_size": 100,
+      "pca_dim_target": 16,
+      "effective_dim": 16,
+      "explained_var_mean": 0.705821328434546,
+      "explained_var_min": 0.6938586702427805,
+      "explained_var_max": 0.7164021642527901
+    },
+    {
+      "context_size": 100,
+      "pca_dim_target": 32,
+      "effective_dim": 32,
+      "explained_var_mean": 0.8580993301449942,
+      "explained_var_min": 0.8511373588840315,
+      "explained_var_max": 0.8662844897120341
+    },
+    {
+      "context_size": 100,
+      "pca_dim_target": 64,
+      "effective_dim": 64,
+      "explained_var_mean": 0.9644592658639134,
+      "explained_var_min": 0.9623303607864261,
+      "explained_var_max": 0.9669144257782011
+    },
+    {
+      "context_size": 200,
+      "pca_dim_target": 16,
+      "effective_dim": 16,
+      "explained_var_mean": 0.665915174374694,
+      "explained_var_min": 0.6536184687259847,
+      "explained_var_max": 0.6776216073200104
+    },
+    {
+      "context_size": 200,
+      "pca_dim_target": 32,
+      "effective_dim": 32,
+      "explained_var_mean": 0.8070657722360262,
+      "explained_var_min": 0.7986349191940584,
+      "explained_var_max": 0.8116356009319013
+    },
+    {
+      "context_size": 200,
+      "pca_dim_target": 64,
+      "effective_dim": 64,
+      "explained_var_mean": 0.9133201966436229,
+      "explained_var_min": 0.9084597498014138,
+      "explained_var_max": 0.9165152055789472
+    }
+  ]
+}

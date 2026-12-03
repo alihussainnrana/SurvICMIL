@@ -1,0 +1,33 @@
+# Third-Party Software Notices (`NOTICE`)
+
+Except where noted below, original code in this repository is licensed under the **MIT License** (see `LICENSE`).
+
+1. **ICMIL (MIT License — `third_party/icmil/`):**
+   - `icmil/` and `survicmil/` adapt code from *In-Context Multiple Instance Learning*
+     (`https://github.com/injurise/ICMIL`, commit `0cc4c608`, `arXiv:2606.06458`).
+   - See `third_party/icmil/LICENSE` and `third_party/icmil/ATTRIBUTION.md`.
+
+2. **TabPFN `LowerPrecisionLayerNorm` (Apache License 2.0 — `third_party/tabpfn_apache2/`):**
+   - `{icmil,survicmil}/models/attention.py` (`#L8-L24`) includes `LowerPrecisionLayerNorm` from
+     TabPFN v2.6 (`https://github.com/PriorLabs/TabPFN`), incorporated via ICMIL.
+   - See `third_party/tabpfn_apache2/LICENSE` and `third_party/tabpfn_apache2/NOTICE`.
+
+3. **PyTorch `TransformerEncoderLayer` (BSD 3-Clause License — `third_party/pytorch_bsd3/`):**
+   - `{icmil,survicmil}/models/blocks.py` (`#L93-L165`) adapts `TransformerEncoderLayer` from
+     `torch.nn.modules.transformer` (PyTorch v2.6.0, `https://github.com/pytorch/pytorch`), incorporated via ICMIL.
+   - See `third_party/pytorch_bsd3/LICENSE` and `third_party/pytorch_bsd3/NOTICE`.
+
+4. **TransMIL-Cox Optional Baseline Module (GNU GPLv3 — `third_party/transmil_gpl/`):**
+   - `third_party/transmil_gpl/transmil_cox.py` (`_PPEG`, square sequence padding, `_TransLayerSDPA`,
+     `TransMILCox`) is adapted from TransMIL (`https://github.com/szc19990412/TransMIL`, Shao et al.,
+     NeurIPS 2021) and is licensed under the **GNU General Public License v3.0**.
+   - `pipeline/mil_cox_models.py` imports `third_party.transmil_gpl` optionally when running the
+     `transmil_cox` comparator; deleting `third_party/transmil_gpl/` leaves the remainder of the
+     repository under MIT / Apache-2.0 / BSD-3-Clause licenses.
+   - See `third_party/transmil_gpl/LICENSE` and `third_party/transmil_gpl/NOTICE`.
+
+5. **nnMIL External Baseline (No License — Not Redistributed):**
+   - Upstream `nnMIL` (`https://github.com/Luoxd1996/nnMIL`, commit `e92e8a0cf72dc1beb2a5915e27ca128af45fcb40`)
+     contains no open-source license file and **no `nnMIL` code is included or redistributed** in this
+     repository. `pipeline/mil_cox_models.py` dynamically loads `SimpleMIL` only if a user supplies
+     their own local clone under `nnmil_orig/` (see `third_party/nnmil/ATTRIBUTION.md`).

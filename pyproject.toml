@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "survival-icmil"
+version = "1.0.0"
+description = "In-Context Multiple-Instance Survival Prediction from Whole-Slide Images with a Model Trained Only on Synthetic Data"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = [
+    "survicmil",
+    "survicmil.models",
+    "survicmil.datagen",
+    "survicmil.datagen.priors",
+    "icmil",
+    "icmil.models",
+    "icmil.datagen",
+    "icmil.datagen.priors",
+    "pipeline",
+    "attribution",
+    "analyses",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

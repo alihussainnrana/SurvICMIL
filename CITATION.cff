@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript."
+title: "In-Context Multiple-Instance Survival Prediction from Whole-Slide Images with a Model Trained Only on Synthetic Data"
+type: software
+license: MIT
+version: "1.0.0"
+repository-code: "[GITHUB_REPO_URL]"
+identifiers:
+  - type: doi
+    value: "[ZENODO_CODE_DOI]"
+  - type: other
+    value: "arXiv:[ARXIV_ID]"
+authors:
+  - family-names: "[AUTHOR_LAST_NAME]"
+    given-names: "[AUTHOR_GIVEN_NAME]"
+    affiliation: "[AFFILIATION]"
+    orcid: "[ORCID_ID]"

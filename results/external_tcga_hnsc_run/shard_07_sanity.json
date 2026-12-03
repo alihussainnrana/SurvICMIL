@@ -1,0 +1,38 @@
+{
+  "label": "shard_07",
+  "n_slides_checked": 25,
+  "total_attempted_slides": 25,
+  "qc_fail_rate": 0.0,
+  "total_patches": 25555,
+  "tcga_hnsc_tiles_per_slide": {
+    "min": 214,
+    "p5": 346.2,
+    "median": 1020.0,
+    "p95": 1897.2,
+    "max": 1972
+  },
+  "hancock_dev_tiles_per_slide": {
+    "min": 86,
+    "median": 2917.0,
+    "max": 8674
+  },
+  "tcga_hnsc_per_feature_mean": {
+    "min": -2.3988,
+    "median": 0.0089,
+    "max": 3.2595
+  },
+  "tcga_hnsc_per_feature_std": {
+    "min": 0.0296,
+    "median": 1.0258,
+    "max": 1.5721
+  },
+  "hancock_dev_per_feature_std_median": 1.1031,
+  "pearson_r_global_mean_vs_hancock_dev": 0.590693,
+  "pearson_r_global_std_vs_hancock_dev": 0.836188,
+  "n_nonfinite_bags": 0,
+  "n_zero_var_dims": 0,
+  "serious_mismatch_flags": [
+    "SERIOUS_MISMATCH [shard_07]: std-vector Pearson r=0.8362 < 0.85 vs HANCOCK dev"
+  ],
+  "passed": false
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "release_path": "icmil/__init__.py",
+    "source_file": "__init__.py",
+    "source_sha256": "4ca24729a933a12214dfd60f15bb143cbb967aef6c609547d227e3ab8a4e1863",
+    "release_sha256": "fbcf2c0a5e14eb58a240bff09b79cd5c49e9c4edf88aa649ce651856fa49b4a0"
+  },
+  {
+    "release_path": "icmil/artifacts.py",
+    "source_file": "artifacts.py",
+    "source_sha256": "da2d9fee23eb4e8b1c2174f316f89f93b3dbba435a637eb8110a2e3f63f44ff1",
+    "release_sha256": "c98c67d47178ca93242f66d7d82b46af4a590aaaaf6ad0e2fdd1cbed44b2ca71"
+  },
+  {
+    "release_path": "icmil/model.py",
+    "source_file": "model.py",
+    "source_sha256": "9963285dd1ab12646248c4170bd3230ace27137da8db6e2ff48285bf6df3475e",
+    "release_sha256": "ca1746142a0a73f6f7a7dbca1ffed85fa701b7bddbb7f82c6697d0b9bad992d6"
+  },
+  {
+    "release_path": "icmil/survival_model.py",
+    "source_file": "survival_model.py",
+    "source_sha256": "26539230c2b0790c4476dd8bd8901c7bd7ddb1e9e84d43bf4fb70c24553ad2d5",
+    "release_sha256": "26539230c2b0790c4476dd8bd8901c7bd7ddb1e9e84d43bf4fb70c24553ad2d5"
+  },
+  {
+    "release_path": "icmil/mil_pooling.py",
+    "source_file": "mil_pooling.py",
+    "source_sha256": "b7896aca0001b36269c74bc60e1a893beb4527523731a0aeee26d535fbebb6d0",
+    "release_sha256": "c256df957ec7745f9d7e99c1013ce0913abfde3a19e8f8aec496463bbc0f3e0b"
+  },
+  {
+    "release_path": "icmil/train_surv.py",
+    "source_file": "train_surv.py",
+    "source_sha256": "2d02905874918afc23d585b7d31b323c36486c174e722828028bcab4efe32f56",
+    "release_sha256": "2d02905874918afc23d585b7d31b323c36486c174e722828028bcab4efe32f56"
+  },
+  {
+    "release_path": "icmil/models/__init__.py",
+    "source_file": "__init__.py",
+    "source_sha256": "987906c9327dc5f0502aff57154f1146f43ce5eb78cd74e7b09aba94d91f0cd1",
+    "release_sha256": "ab5a1d23dfa35b12ae237c60a2fdef9092abd259e8e21d22e2936646dff89cf9"
+  },
+  {
+    "release_path": "icmil/models/architecture.py",
+    "source_file": "architecture.py",
+    "source_sha256": "22610000947e31fffaeebd043b34d2c9deca776026b74c11fc1bbed972f04d29",
+    "release_sha256": "f79eca109d71d14fc5437f16b569405c212959fed0667e2582a8c0e2e001dbfe"
+  },
+  {
+    "release_path": "icmil/models/attention.py",
+    "source_file": "attention.py",
+    "source_sha256": "50fbedeb5df4d924bd55b9a2084c1a6e1633d511f5fd86b94586133329ecfb2e",
+    "release_sha256": "de46cd80392711f192f0815d4ab5182e50ba1be7a5ce22e8facc9680a87893d7"
+  },
+  {
+    "release_path": "icmil/models/blocks.py",
+    "source_file": "blocks.py",
+    "source_sha256": "52c2fc1d0439fc3c192d0e886ff5959d0593e97da0f27693cb5e796ad2e48c50",
+    "release_sha256": "f5b9f9801055cdf6831611e6bf7720ab6ffca6baa661f84d58a45aefb3871cdd"
+  },
+  {
+    "release_path": "icmil/datagen/__init__.py",
+    "source_file": "__init__.py",
+    "source_sha256": "ad713f3d26ceb7b1f2ad41c9f485195d5b9308268791bf526b3716c8c682126b",
+    "release_sha256": "defaa148206a480f8098de9de6ca6add9b86783b632f84d566c56bd7b23bf9ef"
+  },
+  {
+    "release_path": "icmil/datagen/config.py",
+    "source_file": "config.py",
+    "source_sha256": "05784ec5a039b187e9d7c0ed299f4d8cb6009edc61f287cc90a23781dca81817",
+    "release_sha256": "091ecdb388e4473fd840c94aa927f01213431470763dec6b09911ce7bd45ef4a"
+  },
+  {
+    "release_path": "icmil/datagen/generate.py",
+    "source_file": "generate.py",
+    "source_sha256": "97f541b994f37e5705a7dcfaa69475b99a3f5f7d79e25681debfe140709614e0",
+    "release_sha256": "a8ce1320766a1553eaf7bc067dc7799e66ccc9b73439e876c5c224cae192164c"
+  },
+  {
+    "release_path": "icmil/datagen/h5_dataset.py",
+    "source_file": "h5_dataset.py",
+    "source_sha256": "8259e051288d2c2754e336f7f6d8bf2025ef2a85b89748082206e6f0ae1e03ff",
+    "release_sha256": "2f38698e7f04aaa5833bf6db8cf644c38df806fe36f2aa3a890a320f988e9a15"
+  },
+  {
+    "release_path": "icmil/datagen/h5_writer.py",
+    "source_file": "h5_writer.py",
+    "source_sha256": "e5450d590cccfb3fff642bc245ec415903ffc3c04ce8327be244ee8db3e5a56c",
+    "release_sha256": "fb95e7f07a9971633fda7910801663b8071c3d884f40695bae1f94785fd47d76"
+  },
+  {
+    "release_path": "icmil/datagen/priors/__init__.py",
+    "source_file": "__init__.py",
+    "source_sha256": "707d7bd99be96984d459340f8097024f6780f69a53b60f6b15e198ae702bdbd1",
+    "release_sha256": "3fcd600cb053690f6212cae4a63f3d0c1b301181ae220ba4c120bfde8d2b3925"
+  },
+  {
+    "release_path": "icmil/datagen/priors/common.py",
+    "source_file": "common.py",
+    "source_sha256": "a4d1cf66ccf00d7d37cad1071030287949b10ac2314b870a0f1f320d4ad776ee",
+    "release_sha256": "6fbd41858ce34038069613fe417f456fc33e504c0eaea167e7aea2de8b7802fc"
+  },
+  {
+    "release_path": "icmil/datagen/priors/dataset.py",
+    "source_file": "dataset.py",
+    "source_sha256": "944037277617f80797bfa12188be12cce3dab761f9e31a956e795ef62ac43c8f",
+    "release_sha256": "27c5a1c06fbd24124f5f3b9c452d6248eed023e57a4438d17e722f8b1cacf140"
+  },
+  {
+    "release_path": "icmil/datagen/priors/joint.py",
+    "source_file": "joint.py",
+    "source_sha256": "f876d626e3eafa252e88eeae199be9f54f2231a95d883967d0380478259d975f",
+    "release_sha256": "3d833d120c26e39493a023da682990e87261e93dd930b4772c0a21b983b881f7"
+  },
+  {
+    "release_path": "icmil/datagen/priors/hierarchical.py",
+    "source_file": "hierarchical.py",
+    "source_sha256": "339343948408de41eb55ad0a0d64ad08126a31faeaca2fa50e8edf97c6e9c859",
+    "release_sha256": "e7739c8858b7f320f0af05b605dce68bcf69cf0c17694a5888ce203ac425232b"
+  },
+  {
+    "release_path": "icmil/datagen/priors/sampling.py",
+    "source_file": "sampling.py",
+    "source_sha256": "da74975313f4cded93b66aa45fe7f4255dc2f673afd5f714a5ff86ef760484e7",
+    "release_sha256": "d9ad0d5bc477842e5185ffb97aa0ff1bba085929c093e3bdb2d30a940b57d6f4"
+  },
+  {
+    "release_path": "icmil/datagen/priors/survival.py",
+    "source_file": "survival.py",
+    "source_sha256": "d6f50e47627f347cea8dac17579e7df31af161acac28444f4d5ae27be9833369",
+    "release_sha256": "d6f50e47627f347cea8dac17579e7df31af161acac28444f4d5ae27be9833369"
+  },
+  {
+    "release_path": "pipeline/hancock_table.py",
+    "source_file": "build_hancock_table.py",
+    "source_sha256": "25ab43be60dbbece7393c4769990ca699f9bcee868e356d0841f4d9f0c915d24",
+    "release_sha256": "a21e1a79fd2a596e7a8e7ab8be0455b0bd9528c774f50db9510c9129687ab6f8"
+  },
+  {
+    "release_path": "pipeline/build_baseline_table.py",
+    "source_file": "build_baseline_table.py",
+    "source_sha256": "416ffce97f82dd56048d08a529a6c2792fa05fdf7c3aa044acf4494c2a857311",
+    "release_sha256": "aa92b198b0a8a12b05f908d1bd6645265ed15f7df6c1b6e4e582bfc4fdccd8c3"
+  },
+  {
+    "release_path": "pipeline/create_splits.py",
+    "source_file": "create_splits.py",
+    "source_sha256": "2bf91b132736deda5285dc3890af63628ad1838f5a0d8f4142e8c60807991cb9",
+    "release_sha256": "3dbea9ffbf95f0981e7b4dd252be394dba8849e6090a6d55c174b7c10ded22ef"
+  },
+  {
+    "release_path": "pipeline/split_io.py",
+    "source_file": "split_io.py",
+    "source_sha256": "2601ff7694199140cdb95a6f079345d4aa191624f1b72e8677a66dd71e87fa61",
+    "release_sha256": "70de653def15cbf417076f2e9dc683b349cb0cec95d1db6ece3bff23061cb311"
+  },
+  {
+    "release_path": "pipeline/download_hancock_uni.py",
+    "source_file": "download_uni_encodings.py",
+    "source_sha256": "c633b9ad64a0f4b02b56141417490057c56690cf467cb78f62575277d7464c6d",
+    "release_sha256": "6ed34f629a120fc8570e164eaac458dda8cf48ab0dd308e0036f032e23a765c2"
+  },
+  {
+    "release_path": "pipeline/extract_uni_pooled.py",
+    "source_file": "extract_uni_pooled.py",
+    "source_sha256": "cf34624dc22ffdffbb5d3d5b44271df1e22fffc1cfbe9fc8e42c752ca973041a",
+    "release_sha256": "4b47a037720a64bbb0a6d074ee63d6835b60062374856ef6802353ec9496c10c"
+  },
+  {
+    "release_path": "pipeline/extract_tcga_hnsc_uni.py",
+    "source_file": "extract_tcga_hnsc_uni.py",
+    "source_sha256": "e1ed02bec3922ef13432c16a8c1f9f95c15eab206d0efc1c76dc75dbab57ebdb",
+    "release_sha256": "eed3b474fc6ae2125d8623916a54131adb05c216c8c58e405fc1b42978c4eea6"
+  },
+  {
+    "release_path": "pipeline/slide_pca_ensemble.py",
+    "source_file": "run_phase4b_part1_slide_pca.py",
+    "source_sha256": "9972f42e2ebab79a5c876c05d20480e61f5df226121c780554eb982ade66e7a6",
+    "release_sha256": "ec6323ffa226e7983edf8b63e2e42854ff74e344c9813283b7ffda3ee4e186d7"
+  },
+  {
+    "release_path": "pipeline/metrics.py",
+    "source_file": "metrics.py",
+    "source_sha256": "6173f0ab50618a701ae36abd41a1ff663be06ea605df904eddc3d7db02e4c5d9",
+    "release_sha256": "6173f0ab50618a701ae36abd41a1ff663be06ea605df904eddc3d7db02e4c5d9"
+  },
+  {
+    "release_path": "pipeline/preprocessing.py",
+    "source_file": "preprocessing.py",
+    "source_sha256": "4350d11eba813802f0f5ac0209a2d6582e5487c4ba245227f933b3cafd4a6c15",
+    "release_sha256": "4350d11eba813802f0f5ac0209a2d6582e5487c4ba245227f933b3cafd4a6c15"
+  },
+  {
+    "release_path": "pipeline/abmil.py",
+    "source_file": "abmil.py",
+    "source_sha256": "e67913b0dae8ae20500256298f03c9db92b6a02e3d312896643c31dd44405157",
+    "release_sha256": "18680595030a00412ee08a41f606769cd0168f56d2d61a0629d6c988c4ed858b"
+  },
+  {
+    "release_path": "pipeline/models.py",
+    "source_file": "models.py",
+    "source_sha256": "d5f7416e7c52eab884d1fd573e077d690f8c20891c62e7b13e9429c0aec76894",
+    "release_sha256": "1ee56733ded8fe0739e5cb33f48cddbef6d44d4586a1eaff4168e2e9f64c8c5c"
+  },
+  {
+    "release_path": "pipeline/mil_cox_models.py",
+    "source_file": "mil_cox_models.py",
+    "source_sha256": "74b5698f21a1870f4ae8cd816627ff19b06df2d9298171e678b7bc60600d7948",
+    "release_sha256": "b1185c1dbd0abff6fa027fc57a5c2ccfee218d2148a2f24897e4c9664e057e9e"
+  },
+  {
+    "release_path": "pipeline/run_hancock_locked_eval.py",
+    "source_file": "run_final_evaluation.py",
+    "source_sha256": "1ec9da3ec18a2c9305848c961d5cb7c68dee725e03e93373dd435d32209038cc",
+    "release_sha256": "25e1d9084cf4a489d916ff05c866d1dfa28988e425d58429f0d7cb2702144067"
+  },
+  {
+    "release_path": "pipeline/run_tcga_hnsc_external_eval.py",
+    "source_file": "run_external_tcga_hnsc.py",
+    "source_sha256": "3899d6e53ceeaca58dae47dc0332612d5356a565e6f04f4f6df060e7fa3f8891",
+    "release_sha256": "46592a1dd4c9934715e196f06f551b7bb1359b913b7ded5bb337c5134e32cc2e"
+  },
+  {
+    "release_path": "attribution/check_heatmap_reliability.py",
+    "source_file": "check_heatmap_reliability.py",
+    "source_sha256": "f79d250f92aaeac7ce6e3ab1ac0a417a9c344dce20fcad2f91a5bca5527c7369",
+    "release_sha256": "f79d250f92aaeac7ce6e3ab1ac0a417a9c344dce20fcad2f91a5bca5527c7369"
+  },
+  {
+    "release_path": "attribution/generate_survival_heatmaps.py",
+    "source_file": "generate_heatmaps_v2.py",
+    "source_sha256": "74f5d8b99bd50aca3e89998d7e624a48465765e219e2f45c5812e571454bc714",
+    "release_sha256": "c5f57d94562493e6159da218086953b0b0ee800c35c0357dff174ad33fa20236"
+  },
+  {
+    "release_path": "attribution/render_camelyon_heatmaps.py",
+    "source_file": "render_icmil_vs_abmil.py",
+    "source_sha256": "4d1094a55a2289a40a0f8ef5dda0cb2e3a5296a7f879df386f1e7d12a375e4c1",
+    "release_sha256": "d00631ba5381d905a0052005745e2e8962baa4589d2d86b0efd227ac9165c9b2"
+  },
+  {
+    "release_path": "analyses/run_shortcut_gate_300tasks.py",
+    "source_file": "run_phase3_shortcut_300tasks.py",
+    "source_sha256": "5866bd8cecba915087d3e604524e0381d20801659204edc5f310efa893d0da43",
+    "release_sha256": "253fed7f8a0ca8fe1e69140f839c23da6fa75796b58f190535c8876f22a6d975"
+  },
+  {
+    "release_path": "analyses/run_widened_prior_and_step4000.py",
+    "source_file": "run_phase4b_part2_pipeline.py",
+    "source_sha256": "67da9f2b13309830ecaa6d6af77d4f7ab3af6ca8b5e9476ba73c24ee836bb81b",
+    "release_sha256": "fd8f56fbfc131a4ab5a4aaf68f9d3236849c7a72905a630d2dd741c4594dc6c1"
+  },
+  {
+    "release_path": "analyses/run_artefact_audit.py",
+    "source_file": "run_artefact_audit.py",
+    "source_sha256": "86d6b043c54a31e3b7fe470d76eaeefdc781f1f6c260a41eaa4aece266d19743",
+    "release_sha256": "ed421ef878695441531029192333a10dddf9583158c03f2303de94a8212a48c4"
+  },
+  {
+    "release_path": "analyses/download_idc_til_maps.py",
+    "source_file": "download_idc_til_maps.py",
+    "source_sha256": "17427b3de1b2d3cea1ac1f2e22c76ad6697acb1839d181b6a677442ee290aabc",
+    "release_sha256": "dec31206cb45f1e0e5b2b860132e32a9e56ab1ce61215318c850ecc8145b78a2"
+  },
+  {
+    "release_path": "analyses/run_heatmap_til_analysis.py",
+    "source_file": "run_heatmap_til_analysis.py",
+    "source_sha256": "bf3b368930a33a702c5281b5d9652ffae7957c3903d129d17f9ca894aa8a2d14",
+    "release_sha256": "673e814b7e4365c06e5dfeb5ca194ffbb0532b161f209fa3077cf14e07f2def8"
+  },
+  {
+    "release_path": "analyses/run_posthoc_til_checks.py",
+    "source_file": "run_posthoc_til_checks.py",
+    "source_sha256": "9f549716e14f989864a995f5bd109c1e0a78b3715ef971ebaf63f672f922d7c0",
+    "release_sha256": "cd0caa9f075f5809032dd518fa1c19dada32270c898378479cfa38df7bb2867a"
+  },
+  {
+    "release_path": "analyses/camelyon_make_tile_labels.py",
+    "source_file": "make_tile_labels.py",
+    "source_sha256": "828f5b8dbacda420826e772212b66ba0b1d8906af265fea51f9ebb85a4ef13cf",
+    "release_sha256": "828f5b8dbacda420826e772212b66ba0b1d8906af265fea51f9ebb85a4ef13cf"
+  },
+  {
+    "release_path": "analyses/camelyon_baselines.py",
+    "source_file": "baselines.py",
+    "source_sha256": "fed794686a2f0321831b35fa64444322eca3b5998e987ef766058e1d4593139f",
+    "release_sha256": "fed794686a2f0321831b35fa64444322eca3b5998e987ef766058e1d4593139f"
+  },
+  {
+    "release_path": "analyses/run_camelyon_localisation.py",
+    "source_file": "run_localisation.py",
+    "source_sha256": "502ba4dd7b01e970b5a01af06d5404a7a1c0f68995217e807044dcb9e29cfff0",
+    "release_sha256": "d3656757842c5b574ffe4e129abfa8c8e9cffaf7881b83032c820d103d464ca6"
+  },
+  {
+    "release_path": "analyses/run_camelyon_posthoc_4x.py",
+    "source_file": "run_posthoc_4x.py",
+    "source_sha256": "1ff7df6b7e9722c95c5e41683cfbbebf85426a6af15451b9125e49947cb187cf",
+    "release_sha256": "cd405f7a531e5025d495ed9662c25e361127472483438124ea20fb6477c70f3e"
+  }
+]

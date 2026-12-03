@@ -1,0 +1,9 @@
+# Copy this file to configs/paths.yaml and update with your local directories.
+DATA_ROOT: "/path/to/local/data_root"
+FEATURES_ROOT: "/path/to/local/extracted_features_root"
+RESULTS_ROOT: "./results"
+CHECKPOINT_ROOT: "./checkpoints"
+
+# Optional roots for CAMELYON16 and CAMELYON17 CONCH v1.5 feature directories:
+CAMELYON16_FEATURES_DIR: "/path/to/camelyon16_test_512px_20x"
+CAMELYON17_FEATURES_DIR: "/path/to/camelyon17_b1_512px_20x"

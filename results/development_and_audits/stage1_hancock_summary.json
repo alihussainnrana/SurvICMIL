@@ -1,0 +1,41 @@
+{
+  "n_patients": 763,
+  "expected_paper_patients": 763,
+  "patient_count_matches_paper": true,
+  "n_deaths_all_cause_os": 213,
+  "n_living": 550,
+  "expected_paper_deaths": 167,
+  "death_count_matches_paper_167": false,
+  "death_count_mismatch_delta": 46,
+  "death_count_cause_breakdown": {
+    "living": 550,
+    "deceased tumor specific": 115,
+    "deceased not tumor specific": 89,
+    "deceased": 9
+  },
+  "deaths_within_1825_days_5yr": 173,
+  "deaths_among_701_primary_wsi_patients": 192,
+  "death_mismatch_explanation": "MISMATCH FLAGGED: Both FAU StructuredData/clinical_data.json and GitHub features/targets.csv contain 213 deceased patients (27.92%: 115 tumor-specific, 89 non-tumor-specific, 9 unspecified cause; 550 living) across 763 patients, vs 167 deaths cited from the HANCOCK paper (+46 deaths; note 192 deaths occur among the 701 patients with primary WSIs and 173 occur within 5 years / 1,825 days, indicating the public FAU/GitHub dataset release includes updated registry follow-up vs an earlier manuscript freeze).",
+  "n_recurrences_locoregional": 177,
+  "n_no_recurrence": 586,
+  "n_rfs_composite_events_github_targets": 303,
+  "slides": {
+    "patients_with_primary_tumor_wsi_has_wsi": 701,
+    "patients_without_primary_tumor_wsi": 62,
+    "total_primary_tumor_wsi_files": 709,
+    "patients_with_2_primary_tumor_wsis": 8,
+    "patients_with_lymph_node_wsi": 369,
+    "total_lymph_node_wsi_files": 369,
+    "patients_with_any_he_wsi": 747,
+    "patients_with_uni_wsi_encoding": 747,
+    "total_uni_wsi_encoding_files": 1078
+  },
+  "feature_counts_by_domain": {
+    "clinical_baseline": 8,
+    "clinical_adjuvant": 6,
+    "pathological": 17,
+    "blood": 38,
+    "total_covariates": 69
+  },
+  "patients_with_zero_blood_measurements": 70
+}
