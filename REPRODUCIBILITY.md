@@ -40,7 +40,7 @@ All `16` SHA-256-protected files (checkpoint, split tables, `PROTOCOL.md`, and e
 
 ## 4. Code-vs-Protocol Deviation Audit Pointer
 
-To keep the five frozen pre-registration markdown files in `protocols/` byte-identical to their locked SHA-256 checksums (`protocols/SHA256SUMS.txt`), minor implementation details where executed scripts differed from early protocol prose are catalogued in **Appendix A (Table S1)** of the companion manuscript (`arxiv/main.pdf` and Zenodo `appendices.pdf` / `tables/protocol_deviations_14items.csv`). Key source locations in this repository:
+To keep the five frozen pre-registration markdown files in `protocols/` byte-identical to their locked SHA-256 checksums (`protocols/SHA256SUMS.txt`), minor implementation details where executed scripts differed from early protocol prose are catalogued in **Appendix A (Table S1)** of the supplementary appendices ([`docs/appendices.pdf`](docs/appendices.pdf)). Key source locations in this repository:
 - Context PC standard-deviation floors (`1e-12`, `1e-8` at `C = 20`, `1e-6` in CAMELYON): `pipeline/slide_pca_ensemble.py`, `pipeline/run_tcga_hnsc_external_eval.py`, `analyses/run_camelyon_localisation.py`.
 - Clinical SIC pre-standardization (`standardize=False`): `pipeline/models.py`.
 - Pooled single-model bootstrap seed (`2_000_000 + m_idx * 1000`) and quintile calibration (`quintile_ece`, WLS `quintile_slope`, `CITL`): `pipeline/run_hancock_locked_eval.py`, `pipeline/run_tcga_hnsc_external_eval.py`.

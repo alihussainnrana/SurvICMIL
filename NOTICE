@@ -1,6 +1,6 @@
 # Third-Party Software Notices (`NOTICE`)
 
-Except where noted below, original code in this repository is licensed under the **MIT License** (see `LICENSE`).
+Original SurvICMIL code in this repository (`https://github.com/alihussainnrana/SurvICMIL`) is Copyright (c) 2026 Ali Hussain, Sikandar Ali, Ali Athar and licensed under the **MIT License** (see `LICENSE`), except where noted below.
 
 1. **ICMIL (MIT License — `third_party/icmil/`):**
    - `icmil/` and `survicmil/` adapt code from *In-Context Multiple Instance Learning*

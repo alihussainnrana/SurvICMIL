@@ -4,14 +4,21 @@ title: "In-Context Multiple-Instance Survival Prediction from Whole-Slide Images
 type: software
 license: MIT
 version: "1.0.0"
-repository-code: "[GITHUB_REPO_URL]"
-identifiers:
-  - type: doi
-    value: "[ZENODO_CODE_DOI]"
-  - type: other
-    value: "arXiv:[ARXIV_ID]"
+repository-code: "https://github.com/alihussainnrana/SurvICMIL"
+url: "https://github.com/alihussainnrana/SurvICMIL"
 authors:
-  - family-names: "[AUTHOR_LAST_NAME]"
-    given-names: "[AUTHOR_GIVEN_NAME]"
-    affiliation: "[AFFILIATION]"
-    orcid: "[ORCID_ID]"
+  - family-names: "Hussain"
+    given-names: "Ali"
+    email: "alihussainnrana@ncc.re.kr"
+    affiliation: "Department of Public Health and AI, Graduate School of Cancer Science and Policy, National Cancer Center, Goyang-si 10408, Republic of Korea"
+    orcid: "https://orcid.org/0000-0001-6208-6100"
+  - family-names: "Ali"
+    given-names: "Sikandar"
+    email: "sikandar.ali@kfupm.edu.sa"
+    affiliation: "Interdisciplinary Research Center for Intelligent Manufacturing and Robotics, King Fahd University of Petroleum and Minerals, Dhahran 31261, Saudi Arabia"
+    orcid: "https://orcid.org/0000-0002-8479-4084"
+  - family-names: "Athar"
+    given-names: "Ali"
+    email: "22601972@cmcnu.or.kr"
+    affiliation: "Department of Radiology, Seoul St. Mary's Hospital, The Catholic University of Korea, Seoul 06591, Republic of Korea"
+    orcid: "https://orcid.org/0000-0002-2331-7663"

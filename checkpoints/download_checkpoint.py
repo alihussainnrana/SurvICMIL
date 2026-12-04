@@ -21,10 +21,8 @@ SHA256SUMS_PATH = CKPT_DIR / "SHA256SUMS.txt"
 DEFAULT_FILENAME = "checkpoint_step_0004000.pt"
 FALLBACK_SHA256 = "6b6d526b909360f0ecc46692733e500c4a77d80426d1a2d607890c7a4b6a5e90"
 
-# Populate [GITHUB_REPO_URL] and [ZENODO_RECORD_ID] alongside CITATION.cff upon public release.
 DEFAULT_RELEASE_URLS: tuple[str, ...] = (
-    "[GITHUB_REPO_URL]/releases/download/v1.0.0/checkpoint_step_0004000.pt",
-    "https://zenodo.org/records/[ZENODO_RECORD_ID]/files/checkpoint_step_0004000.pt?download=1",
+    "https://github.com/alihussainnrana/SurvICMIL/releases/download/v1.0.0/checkpoint_step_0004000.pt",
 )
 
 
@@ -133,8 +131,8 @@ def download_checkpoint(
 
     if not candidates:
         raise RuntimeError(
-            "Release URL placeholders in checkpoints/download_checkpoint.py have not been populated yet. "
-            "Pass --url <GITHUB_RELEASE_OR_ZENODO_URL>, set SURVICMIL_CHECKPOINT_URL, or pass --local-file <PATH>."
+            "No checkpoint download URL configured. "
+            "Pass --url <GITHUB_RELEASE_ASSET_URL>, set SURVICMIL_CHECKPOINT_URL, or pass --local-file <PATH>."
         )
 
     errors: list[str] = []
@@ -164,7 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--url",
         default=None,
-        help="Direct GitHub Release or Zenodo asset URL (overrides defaults / SURVICMIL_CHECKPOINT_URL)",
+        help="Direct GitHub Release asset URL (overrides default / SURVICMIL_CHECKPOINT_URL)",
     )
     p.add_argument(
         "--local-file",

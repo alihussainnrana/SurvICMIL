@@ -1,6 +1,8 @@
 # In-Context Multiple-Instance Survival Prediction from Whole-Slide Images with a Model Trained Only on Synthetic Data
 
-**SurvICMIL** (Python class `SurvivalICMIL`) extends Prior-Data Fitted Networks and In-Context Multiple Instance Learning to right-censored whole-slide image (WSI) survival prediction and spatial attribution using weights trained **only on shortcut-free synthetic survival bag tasks**. Given frozen pathology foundation-model patch embeddings from `C` labeled context slides and an unlabeled query slide, SurvICMIL fits an affine 25-component principal component map on context slide means (`slide-PCA25`), scores `50` random `20`-tile subsets (`ens50x20`) through a context-scaled `64`-bin discrete-time hazard head in one forward pass without cohort weight updates, and estimates signed tile contributions via batched subset marginal differences with split-half reliability checks (`r_SH`). Architectural projection, subset ensembling, and checkpoint selection (`step 4,000`) were chosen on the disjoint HANCOCK development split (`n = 565`), with zero locked-test or external patients accessed before evaluation.
+**Authors:** Ali Hussain (National Cancer Center, Republic of Korea), Sikandar Ali (King Fahd University of Petroleum and Minerals, Saudi Arabia), and Ali Athar (Seoul St. Mary's Hospital, The Catholic University of Korea, Republic of Korea)
+
+**SurvICMIL** (Python class `SurvivalICMIL`) extends Prior-Data Fitted Networks and In-Context Multiple Instance Learning to right-censored whole-slide image (WSI) survival prediction and spatial attribution using weights trained **only on shortcut-free synthetic survival bag tasks**. Given frozen pathology foundation-model patch embeddings from `C` labeled context slides and an unlabeled query slide, SurvICMIL fits an affine 25-component principal component map on context slide means (`slide-PCA25`), scores `50` random `20`-tile subsets (`ens50x20`) through a context-scaled `64`-bin discrete-time hazard head in one forward pass without cohort weight updates, and estimates signed tile contributions via batched subset marginal differences with split-half reliability checks (`r_SH`). Architectural projection, subset ensembling, and checkpoint selection (`step 4,000`) were chosen on the disjoint HANCOCK development split (`n = 565`), with zero locked-test or external patients accessed before evaluation. Extended appendices and supplementary tables are provided in [`docs/appendices.pdf`](docs/appendices.pdf).
 
 ![SurvICMIL Overview](figures/fig1_method_stripped.png)
 
@@ -18,6 +20,9 @@
 ## Installation
 
 ```bash
+git clone https://github.com/alihussainnrana/SurvICMIL.git
+cd SurvICMIL
+
 python -m venv .venv
 # Linux / macOS:
 source .venv/bin/activate
@@ -46,7 +51,7 @@ python figures/generate_paper_figures_and_tables.py --out-dir figures/output
 
 - **Frozen SurvICMIL Checkpoint:** `checkpoints/checkpoint_step_0004000.pt` (`96.18 MiB`)
   - **SHA-256:** `6b6d526b909360f0ecc46692733e500c4a77d80426d1a2d607890c7a4b6a5e90`
-  - Download from the GitHub Release / Zenodo archive and verify against `checkpoints/SHA256SUMS.txt` via:
+  - Available as a release asset in the GitHub repository (`https://github.com/alihussainnrana/SurvICMIL/releases`); download and verify against `checkpoints/SHA256SUMS.txt` via:
     ```bash
     python checkpoints/download_checkpoint.py
     ```
@@ -64,8 +69,8 @@ python figures/generate_paper_figures_and_tables.py --out-dir figures/output
 No patient-level clinical outcomes, raw whole-slide images, or foundation-model patch features are redistributed in this repository (see [`DATA_LICENSES.md`](DATA_LICENSES.md)). Users must obtain access directly from each source:
 
 1. **HANCOCK Cohort (CC BY 4.0):** Download structured clinical JSONs, primary-tumour WSIs, and published `WSI_UNI_encodings.zip` from `https://hancock.research.fau.eu/download`.
-2. **TCGA-HNSC WSIs & Curated TCGA-CDR Survival:** Obtain diagnostic FFPE slides (`tcga_hnsc`) via NCI Imaging Data Commons (`https://portal.imaging.datacommons.cancer.gov/explore/filters/?collection_id=tcga_hnsc`) or NCI GDC (`https://portal.gdc.cancer.gov/`), and Table S1 of Liu et al. (*Cell* 2018, `doi:10.1016/j.cell.2018.02.052`).
-3. **TCGA-SBU-TIL-Maps (CC BY 4.0):** Obtain DICOM-SEG TIL probability maps via NCI IDC or Zenodo (`https://doi.org/10.5281/zenodo.16966286`).
+2. **TCGA-HNSC WSIs & Curated TCGA-CDR Survival:** Obtain diagnostic FFPE slides (`tcga_hnsc`) via NCI Imaging Data Commons (`https://portal.imaging.datacommons.cancer.gov/explore/filters/?collection_id=tcga_hnsc`) or NCI GDC (`https://portal.gdc.cancer.gov/`), and Table S1 of Liu et al. (*Cell* 2018).
+3. **TCGA-SBU-TIL-Maps (CC BY 4.0):** Obtain DICOM-SEG TIL probability maps (`tcga_sbu_til_maps`) via NCI Imaging Data Commons (`https://portal.imaging.datacommons.cancer.gov/explore/filters/?analysis_results_id=TCGA-SBU-TIL-Maps`).
 4. **CAMELYON16 & CAMELYON17 (CC0 1.0):** Download WSIs and XML annotations from `https://camelyon17.grand-challenge.org/Data/` or AWS Open Data (`s3://camelyon-dataset/`).
 5. **MahmoodLab/UNI (`1024`-d) & CONCH v1.5 (`768`-d) (CC-BY-NC-ND 4.0):** Request gated academic access with an institutional email at `https://huggingface.co/MahmoodLab/UNI` and `https://huggingface.co/MahmoodLab/TITAN` (`conch_v1_5`), then set `export HF_TOKEN=<your_readonly_token>` locally in your shell environment (never commit tokens to files).
 6. **ICMIL Classification Checkpoint (`c5trd795`, MIT):** Obtain `icmil-c5trd795.pt` from the upstream ICMIL repository (`https://github.com/injurise/ICMIL`, `arXiv:2606.06458`).
@@ -149,6 +154,16 @@ Run times below were measured on a single NVIDIA RTX 3080 Ti (12 GB VRAM):
 
 ## Citation & Contact
 
-See [`CITATION.cff`](CITATION.cff) for BibTeX/CFF metadata (`[AUTHOR]`, `arXiv:[ARXIV_ID]`, Zenodo DOI `[ZENODO_CODE_DOI]`).
+If you use SurvICMIL in your research, please cite (`CITATION.cff` is also provided):
 
-- **Contact:** `[AUTHOR]` (`[AFFILIATION]`, `[INSTITUTIONAL_EMAIL]`)
+```bibtex
+@article{hussain2026survicmil,
+  title   = {In-Context Multiple-Instance Survival Prediction from Whole-Slide Images with a Model Trained Only on Synthetic Data},
+  author  = {Hussain, Ali and Ali, Sikandar and Athar, Ali},
+  journal = {arXiv preprint arXiv:[arXiv ID to fill]},
+  year    = {2026},
+  url     = {https://github.com/alihussainnrana/SurvICMIL}
+}
+```
+
+- **Corresponding Author:** Ali Hussain (Department of Public Health and AI, Graduate School of Cancer Science and Policy, National Cancer Center, Goyang-si 10408, Republic of Korea; `alihussainnrana@ncc.re.kr`)
